@@ -83,5 +83,4 @@ Codex の古い版では `~/.codex/skills/` を使います。`/skills` で読�
 ## 方式 B・C の注意点
 
 - 方式 A では、AI が必要なときに必要な資料だけを読み込みます。方式 B・C では、指示文から「ナレッジファイル「○○」」として資料を参照させています。資料を読まずに進めることがあれば、「ナレッジの search-strategy.md に従って」のように明示してください。
-- `benron` スキルは `benron-research` スキルと組み合わせる前提で書かれています。GPT や Gem では別々の GPT・Gem として作るか、`benron` のナレッジに `benron-research/knowledge/` のファイルも加えてください（Gem では合計 10 ファイル程度までに収めてください）。
 - [ベンチマーク](../benchmarks/2026-12-research/README.md) は Claude で測定したものです。ChatGPT・Gemini での効果は測定していません。

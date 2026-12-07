@@ -10,12 +10,11 @@
   "plugins": [
     {
       "name": "benron-skills",
-      "description": "弁論のリサーチ、原稿の作成・推敲・講評を行うスキル",
+      "description": "弁論の根拠となるデータを集め、出典で裏付けるリサーチスキル",
       "source": "./",
       "strict": false,
       "skills": [
-        "./skills/benron-research",
-        "./skills/benron"
+        "./skills/benron-research"
       ]
     }
   ]

@@ -2,8 +2,10 @@
 
 弁論（スピーチ・主張文）作成を支援する AI エージェント向けの **Agent Skill** 集です。
 
-私たちが普段書く弁論の「構成・語り口・論証の型」を Markdown で定義し、AI（Claude・ChatGPT・Gemini など）に読み込ませることで、
-**私たちが書いたものと同じ品質・同じスタイルの出力** を安定して得ることを目的としています。
+私たちのやり方を Markdown で定義し、AI（Claude・ChatGPT・Gemini など）に読み込ませることで、
+**私たちが求める品質の出力** を安定して得ることを目的としています。
+
+現在は、弁論の根拠となるデータを集める **リサーチ** に特化したスキルを整備しています。
 
 ## リポジトリ構成
 
@@ -15,20 +17,10 @@ benron-skill/
 ├── .claude-plugin/
 │   └── marketplace.json          # Claude Code のプラグインとしてインストールするための定義
 ├── skills/
-│   ├── benron-research/          # リサーチスキル（根拠データの収集・裏付け）
-│   │   ├── SKILL.md
-│   │   ├── references/           #   要件化・探索・出典の信頼度・裏付け確認の手順
-│   │   └── templates/            #   リサーチ要件と報告書の雛形
-│   └── benron/                   # 弁論作成スキル本体
-│       ├── SKILL.md              # スキルの入口（エージェントが最初に読むファイル）
-│       ├── references/           # 必要に応じて読み込まれる詳細資料
-│       │   ├── structure.md      #   弁論の構成の型
-│       │   ├── style-guide.md    #   私たちの文体・語り口の規約
-│       │   └── checklist.md      #   提出前の品質チェックリスト
-│       ├── templates/
-│       │   └── outline.md        # 構成案（アウトライン）の雛形
-│       └── examples/
-│           └── README.md         # お手本となる弁論の置き場所と書き方
+│   └── benron-research/          # リサーチスキル（根拠データの収集・裏付け）
+│       ├── SKILL.md              #   スキルの入口（エージェントが最初に読むファイル）
+│       ├── references/           #   要件化・探索・出典の信頼度・裏付け確認の手順
+│       └── templates/            #   リサーチ要件と報告書の雛形
 ├── dist/                         # 配布物（scripts/build.py が skills/ から自動生成。直接編集しない）
 │   ├── <名前>.zip                #   スキルとしてアップロードする zip
 │   └── <名前>/                   #   カスタム GPT・Gem 用の指示文・ナレッジ・1 ファイル版
@@ -49,8 +41,8 @@ benron-skill/
 
 ```markdown
 ---
-name: benron
-description: 弁論・スピーチ原稿・主張文を作成、推敲、講評するときに使う。...
+name: benron-research
+description: 弁論・スピーチ・主張文の根拠となる統計・データ・事例…を調べるときに使う。...
 ---
 
 # 本文（手順・規約・参照先）
@@ -90,7 +82,6 @@ description: 弁論・スピーチ原稿・主張文を作成、推敲、講評�
 | スキル | 概要 |
 | --- | --- |
 | [`benron-research`](skills/benron-research/SKILL.md) | 弁論の根拠となるデータの収集・裏付け・出典確認 |
-| [`benron`](skills/benron/SKILL.md) | 弁論原稿の作成・推敲・講評 |
 
 ### benron-research が解決したい課題
 
@@ -109,8 +100,7 @@ description: 弁論・スピーチ原稿・主張文を作成、推敲、講評�
 ## 今後の作業
 
 1. `skills/benron-research/references/source-reliability.md` に、よく扱うテーマで頼りにしている発行元を追記する
-2. `skills/benron/references/style-guide.md` に私たちの文体・語り口を具体的に書き込む
-3. `skills/benron/examples/` に、お手本となる過去の弁論を追加する
-4. 実際に生成させた出力を比較し、ずれた点を `SKILL.md` / `references/` に反映する
+2. 実際の調査依頼で使い、期待と違った点を `SKILL.md` / `references/` に反映する
+3. ベンチマークで見つかった弱点（最新データの取りこぼし、報告書が長い）を改善する
 
 詳しくは [CONTRIBUTING.md](CONTRIBUTING.md) を参照してください。
