@@ -74,10 +74,31 @@ Claude Code でこのリポジトリを開き、次のように実行します�
 
 課題と指標は各スキルの `evals/eval.json` に書きます。結果は `benchmarks/<スキル>/<日付>-<label>/` に残ります。
 
+### 結果：スキルあり vs スキルなし
+
+同じモデル・同じ依頼で、スキルの有無だけを変えて比べた結果です（匿名化した出力を別の AI が採点、10 点満点）。
+
+| スキル | 総合点（なし → あり） | 1 位の数 | 主に伸びた指標 | 下がった指標 | 詳細 |
+| --- | --- | --- | --- | --- | --- |
+| research | 6.0 → **7.8** | 5 課題中 4 | 反証・既存施策 2.0 → 4.6（5 点満点）、扱ったデータの種類 6.4 → 8.6 | 所要時間 約 2.8 倍 | [第 2 回](benchmarks/research/2026-12-07-v2/README.md) |
+| analysis | 7.3 → **8.7** | 3 課題中 3 | 根拠番号 77% → 95%、原因の構造・反証の評価・分かっていないことが満点、誤り＋確認不能 3 件 → 0 件 | 使いやすさ 5.0 → 3.0 | [初回](benchmarks/analysis/2026-12-07-run/README.md) |
+| argument | 7.3 → **9.0** | 3 課題中 3 | 根拠番号 74% → 100%、論拠・既存施策との違い・言い方の強さ・想定問答が満点、言い換えの誤り 1.3 → 0.3 件 | なし（所要時間 約 1.5 倍） | [初回](benchmarks/argument/2026-12-07-run/README.md) |
+
+#### research
+
 ![research スキルの効果（第2回）](benchmarks/research/2026-12-07-v2/summary.png)
 
-これまでの結果：[research 第 2 回](benchmarks/research/2026-12-07-v2/README.md)（5 課題中 4 課題で 1 位。反証・既存施策の扱い 2.0 → 4.6／5。一方で数値の正確さは旧版を下回った）／[第 1 回](benchmarks/research/2026-12-07-v1/README.md)。
-いずれも分割前の 1 つのスキル（旧名 `benron-research`）で測ったものです。
+research の結果は、分割前の 1 つのスキル（旧名 `benron-research`）で測ったものです（[第 1 回](benchmarks/research/2026-12-07-v1/README.md)）。数値の正確さは旧版を下回りました。
+
+#### analysis
+
+![analysis スキルのベンチマーク](benchmarks/analysis/2026-12-07-run/summary.png)
+
+使いやすさが下がったため、分析メモの冒頭に結論 3 行と「弁論で使えること」を置く形に改めました（[比較](benchmarks/analysis/2026-12-07-v2-compare/README.md)）。
+
+#### argument
+
+![argument スキルのベンチマーク](benchmarks/argument/2026-12-07-run/summary.png)
 
 ## リポジトリ構成
 
@@ -129,7 +150,7 @@ benron-skill/
 
 ## 今後の作業
 
-1. analysis・argument の初回ベンチマークを取る（`/test analysis`・`/test argument`）
+1. analysis の修正版（反証は 1 件ずつ評価）を測り直す（`/test analysis --compare <前の版>`）
 2. `skills/research/references/source-reliability.md` に、よく扱うテーマで頼りにしている発行元を追記する
 3. 実際の弁論準備で使い、期待と違った点を各スキルに反映する
 
