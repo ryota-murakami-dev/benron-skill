@@ -5,11 +5,13 @@
 
 | 方式 | 対応する環境 | 使うファイル |
 | --- | --- | --- |
-| **A. スキルとして入れる** | Claude（Code / Claude.ai / API）、ChatGPT の Skills、OpenAI Codex、Gemini CLI | `skills/<スキル名>/` フォルダ、または `dist/<スキル名>.zip` |
-| **B. 指示＋ナレッジとして入れる** | ChatGPT のカスタム GPT・プロジェクト、Gemini の Gem | `dist/<スキル名>/instructions.md` と `dist/<スキル名>/knowledge/` |
-| **C. 1 ファイルで渡す** | ファイルを添付できない環境、API のシステムプロンプト | `dist/<スキル名>/all-in-one.md` |
+| **A. スキルとして入れる** | Claude（Code / Claude.ai / API）、ChatGPT の Skills、OpenAI Codex、Gemini CLI | `skills/` の 3 フォルダ、または `dist/research.zip`・`dist/analysis.zip`・`dist/argument.zip` |
+| **B. 指示＋ナレッジとして入れる** | ChatGPT のカスタム GPT・プロジェクト、Gemini の Gem | `dist/gpt-gem/instructions.md` と `dist/gpt-gem/knowledge/`（3 ファイル） |
+| **C. 1 ファイルで渡す** | ファイルを添付できない環境、API のシステムプロンプト | `dist/all-in-one.md` |
 
-`dist/` 以下は `skills/` から自動生成したものです（`python3 scripts/build.py`）。ナレッジには全スキル共通の指示書 `common.md` も含まれるので、必ず一緒にアップロードしてください。
+`dist/` 以下は `skills/` と `shared/` から自動生成したものです（`python3 tools/build.py`）。
+方式 A では 3 つのスキルをすべて入れてください（段階をまたいで次のスキルに進むため）。
+方式 B・C は、3 段階（research・analysis・argument）を **1 つの GPT・Gem** にまとめたものです。指示文に共通の指示と段階の案内が入り、各段階の手順はナレッジの `research.md`・`analysis.md`・`argument.md` にあります。
 GitHub の画面から各ファイルを開き、「Download raw file」でダウンロードできます。
 
 > 各サービスの画面や上限は変わることがあります。手順どおりに見つからない場合は、各サービスのヘルプを確認してください（2026 年 12 月時点の情報）。
@@ -22,17 +24,17 @@ GitHub の画面から各ファイルを開き、「Download raw file」でダ�
 
 Skills 機能が使えるプランの場合は、スキルをそのまま入れられます。
 
-1. `dist/benron-research.zip` をダウンロードする
-2. ChatGPT の「Skills」から作成 →「コンピュータからアップロード」で zip を選ぶ
+1. `dist/` の 3 つの zip をダウンロードする
+2. ChatGPT の「Skills」から作成 →「コンピュータからアップロード」で zip を選ぶ（3 つとも）
 3. スキャンが終わると使えるようになる（反映まで時間がかかることがあります）
 
 ### カスタム GPT を作る（方式 B）
 
 1. ChatGPT の「GPT を探す」→「作成する」→「構成」タブを開く
-2. **指示**：`dist/benron-research/instructions.md` の中身をすべて貼り付ける（上限 8,000 文字。生成時に超えていないことを確認しています）
-3. **知識（ナレッジ）**：`dist/benron-research/knowledge/` の `.md` ファイルをすべてアップロードする
-4. **機能**：「ウェブ検索」をオンにする（リサーチスキルでは必須）
-5. 名前（例：弁論リサーチ）を付けて保存する
+2. **指示**：`dist/gpt-gem/instructions.md` の中身をすべて貼り付ける（上限 8,000 文字。生成時に超えていないことを確認しています）
+3. **知識（ナレッジ）**：`dist/gpt-gem/knowledge/` の `.md` ファイル（3 つ）をすべてアップロードする
+4. **機能**：「ウェブ検索」をオンにする（research の段階では必須）
+5. 名前（例：弁論アシスタント）を付けて保存する
 
 ### プロジェクトを使う（方式 B）
 
@@ -46,9 +48,9 @@ Skills 機能が使えるプランの場合は、スキルをそのまま入れ�
 ### Gem を作る（方式 B）
 
 1. Gemini の「Gem マネージャー」→「新しい Gem」を開く
-2. **カスタム指示**：`dist/benron-research/instructions.md` の中身をすべて貼り付ける
-3. **知識**：`dist/benron-research/knowledge/` の `.md` ファイルをアップロードする（上限は 10 ファイル程度。生成時に超えていないことを確認しています）
-4. 名前（例：弁論リサーチ）を付けて保存する
+2. **カスタム指示**：`dist/gpt-gem/instructions.md` の中身をすべて貼り付ける
+3. **知識**：`dist/gpt-gem/knowledge/` の `.md` ファイル（3 つ）をアップロードする（上限は 10 ファイル程度。生成時に超えていないことを確認しています）
+4. 名前（例：弁論アシスタント）を付けて保存する
 
 Gem は Google 検索を使って回答できます。調べものの依頼では「ウェブで調べて」と添えると確実です。
 
@@ -59,9 +61,9 @@ Gemini CLI のスキル機能は実験的機能のため、設定で有効にし
 ```bash
 # 例：個人用のスキルフォルダに入れる
 mkdir -p ~/.gemini/skills
-cp -r skills/benron-research ~/.gemini/skills/
+cp -r skills/research skills/analysis skills/argument ~/.gemini/skills/
 # または、このリポジトリのフォルダをリンクする
-gemini skills link ./skills/benron-research
+for s in research analysis argument; do gemini skills link ./skills/$s; done
 ```
 
 `/skills` コマンド（または `gemini skills list`）で読み込まれたか確認できます。
@@ -72,7 +74,7 @@ gemini skills link ./skills/benron-research
 
 ```bash
 mkdir -p ~/.agents/skills
-cp -r skills/benron-research ~/.agents/skills/
+cp -r skills/research skills/analysis skills/argument ~/.agents/skills/
 ```
 
 `~/.agents/skills/` は Gemini CLI も読み込むため、両方を使う場合は 1 か所に置けば済みます。
@@ -82,5 +84,5 @@ Codex の古い版では `~/.codex/skills/` を使います。`/skills` で読�
 
 ## 方式 B・C の注意点
 
-- 方式 A では、AI が必要なときに必要な資料だけを読み込みます。方式 B・C では、指示文から「ナレッジファイル「○○」」として資料を参照させています。資料を読まずに進めることがあれば、「ナレッジの search-strategy.md に従って」のように明示してください。
-- [ベンチマーク](../benchmarks/2026-12-research/README.md) は Claude で測定したものです。ChatGPT・Gemini での効果は測定していません。
+- 方式 A では、AI が必要なときに必要な資料だけを読み込みます。方式 B・C では、指示文から「ナレッジファイル「○○」」として資料を参照させています。資料を読まずに進めることがあれば、「ナレッジの research.md の「references/search-strategy.md」節に従って」のように明示してください。
+- [ベンチマーク](../benchmarks/research/2026-12-07-v2/README.md) は Claude で測定したものです。ChatGPT・Gemini での効果は測定していません。

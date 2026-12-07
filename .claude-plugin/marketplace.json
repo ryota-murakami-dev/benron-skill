@@ -5,16 +5,18 @@
   },
   "metadata": {
     "description": "弁論作成を支援する Agent Skill 集",
-    "version": "0.1.0"
+    "version": "0.2.0"
   },
   "plugins": [
     {
       "name": "benron-skills",
-      "description": "弁論の根拠となるデータを集め、出典で裏付けるリサーチスキル",
+      "description": "弁論の準備を research（事実の収集）・analysis（分析）・argument（論証）の 3 段階で支援するスキル",
       "source": "./",
       "strict": false,
       "skills": [
-        "./skills/benron-research"
+        "./skills/research",
+        "./skills/analysis",
+        "./skills/argument"
       ]
     }
   ]

@@ -1,0 +1,15 @@
+{
+  "skill": "xxx",
+  "description": "【このスキルで何を測るか（一文）】",
+  "check": "web",
+  "input_from": [],
+  "tasks": [
+    {"id": "T1", "prompt": "【ユーザーの依頼文（短く曖昧な、実際にありそうなもの）】", "aim": "【この課題で何を試すか】"},
+    {"id": "T2", "prompt": "【】", "aim": "【】"},
+    {"id": "T3", "prompt": "【】", "aim": "【】"}
+  ],
+  "metrics": [
+    {"key": "xxx_score", "label": "【グラフに出す名前】", "desc": "0〜2（【採点者への説明。0・1・2 がそれぞれどういう状態か】）", "max": 2, "direction": "high", "chart": true},
+    {"key": "xxx_errors", "label": "【誤りの件数など】", "desc": "【数え方】", "max": 5, "direction": "low", "chart": true}
+  ]
+}

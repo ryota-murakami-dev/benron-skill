@@ -6,3 +6,5 @@ Thumbs.db
 .idea/
 .claude/settings.local.json
 !dist/*.zip
+.bench/
+chart.html

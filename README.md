@@ -1,77 +1,46 @@
 # benron-skill
 
-弁論（スピーチ・主張文）作成を支援する AI エージェント向けの **Agent Skill** 集です。
+弁論（スピーチ・主張文・政策提言）の準備を支援する AI エージェント向けの **Agent Skill** 集です。
 
 私たちのやり方を Markdown で定義し、AI（Claude・ChatGPT・Gemini など）に読み込ませることで、
 **私たちが求める品質の出力** を安定して得ることを目的としています。
 
-現在は、弁論の根拠となるデータを集める **リサーチ** に特化したスキルを整備しています。
+## スキル一覧
 
-## リポジトリ構成
+弁論の準備を 3 つの段階に分け、段階ごとに 1 つのスキルが担当します。
 
-```
-benron-skill/
-├── README.md                     # このファイル
-├── CONTRIBUTING.md               # スキルの追加・修正の手順
-├── CLAUDE.md                     # このリポジトリで作業する AI エージェント向けの指示
-├── .claude-plugin/
-│   └── marketplace.json          # Claude Code のプラグインとしてインストールするための定義
-├── skills/
-│   └── benron-research/          # リサーチスキル（根拠データの収集・裏付け）
-│       ├── SKILL.md              #   スキルの入口（エージェントが最初に読むファイル）
-│       ├── references/           #   要件化・探索・出典の信頼度・裏付け確認の手順（common.md は自動コピー）
-│       └── templates/            #   リサーチ要件と報告書の雛形
-├── dist/                         # 配布物（scripts/build.py が skills/ から自動生成。直接編集しない）
-│   ├── <名前>.zip                #   スキルとしてアップロードする zip
-│   └── <名前>/                   #   カスタム GPT・Gem 用の指示文・ナレッジ・1 ファイル版
-├── shared/
-│   └── common.md                 # 全スキル共通の指示書（各スキルの references/common.md に自動コピー）
-├── docs/
-│   └── platforms.md              # ChatGPT・Gemini・Codex での使い方
-├── scripts/
-│   └── build.py                  # dist/ の生成スクリプト
-├── benchmarks/                   # スキルの効果測定（第 1 回・第 2 回）
-└── template/                     # 新しいスキルを作るときの雛形（スキル固有の項目だけを書く）
-    ├── SKILL.md
-    ├── references/
-    └── templates/
-```
+| 段階 | スキル | 答える問い | 成果物 | 番号 |
+| --- | --- | --- | --- | --- |
+| 1 | [`research`](skills/research/SKILL.md) | 何が事実か | ファクトシート：一次資料から集めて確かめた事実（反証・既存施策を含む） | C・R・G |
+| 2 | [`analysis`](skills/analysis/SKILL.md) | 事実から何が言えるか | 分析メモ：推移・比較・原因の構造・証拠の強さ・分かっていないこと | A・U |
+| 3 | [`argument`](skills/argument/SKILL.md) | どう主張すれば通るか | 論証マップ：論点・反論への応答・既存施策との違い・想定問答 | P・Q |
 
-## スキルとは
+- どのスキルも、最初に **どこまで行うか**（research のみ／analysis まで／argument まで／途中から）と **深さ**（standard／quick）を聞いてから始めます。
+- 後の段階は、前の段階の番号（C1・A2 など）で根拠を示します。新しい事実が必要になったら research に戻ります（[shared/handoff.md](shared/handoff.md)）。
 
-スキルは `SKILL.md` を入口とするフォルダです。`SKILL.md` の先頭には YAML フロントマターで
-`name`（スキル名）と `description`（いつ使うべきか）を書きます。エージェントは `description` を見て
-スキルを使うかどうかを判断し、使うと決めたときに本文と `references/` 以下の資料を読み込みます。
+### 解決したい課題
 
-### 共通の指示書とスキル固有の指示
+汎用のリサーチ AI（ウェブ検索付きの AI や Deep Research 系）が抱える課題を、段階ごとに分けて防ぎます。
 
-全スキルに共通する指示（質問の仕方、事実と推論の分け方、standard / quick のモード、出力の基本形など）は
-[`shared/common.md`](shared/common.md) に 1 か所だけ書き、各スキルの `SKILL.md` にはそのスキル固有のことだけを書きます。
-
-| 見出し | 内容 |
-| --- | --- |
-| `name` / `description` | スキル名と、いつ使うか |
-| `## Scope` | 目的と対象外 |
-| `## Inputs` | このスキルで要る入力と、足りないときの既定値 |
-| `## Output` | 出力の形式と、弁論のどこで使うか |
-| `## Rules` | このスキル固有の「しない → 代わりにこうする」 |
-| `## Workflow` | 手順（quick で省く手順に印を付ける） |
-| `## References` | 参照資料と読むタイミング |
-| `## Failure modes` / `## Checklist` | 任意。想定される失敗と対策、固有の点検項目 |
-
-`shared/common.md` は `python3 scripts/build.py` で各スキルの `references/common.md` にコピーされるため、
-スキルのフォルダは単体で（zip や GPT・Gem でも）動きます。必須の見出しがあるかも同じスクリプトで確認します。
+| 課題 | 担当 | 対応 |
+| --- | --- | --- |
+| 二次情報・SEO 記事への偏り／古い統計・改正前の法令 | research | 一次資料の発行元から先に探す。最新版を確かめた検索語を残す（[search-strategy.md](skills/research/references/search-strategy.md)） |
+| ユーザーの仮説を肯定する情報ばかり集める | research | 反証・反対の立場・副作用・失敗事例・既存施策の 5 種類を必ず探す（[counter-evidence.md](skills/research/references/counter-evidence.md)） |
+| 引用が粗い・数値の取り違え | research | 事実ごとに該当箇所・原文・数値の台帳。主要数値は 2 回照合（[verification.md](skills/research/references/verification.md)） |
+| 要約止まり・相関と因果の混同・比べてはいけない数字の比較 | analysis | 原因の構造とボトルネック、証拠の強さ、比べてよいかの確認（[methods.md](skills/analysis/references/methods.md)） |
+| 根拠の薄い主張・反論の無視・「既に同じ施策がある」に答えられない | argument | 番号付きの根拠と論拠、反証からの反論と応答、既存施策との違い（[argument-structure.md](skills/argument/references/argument-structure.md)） |
+| 事実・推論・未確認が混ざる | 全段階 | 段階を分け、各成果物で事実・推論・未確認を分けて書く（[shared/common.md](shared/common.md)） |
 
 ## 使い方
 
 | 使う AI | 方法 | 詳しい手順 |
 | --- | --- | --- |
 | Claude Code | プラグインとして追加、または `skills/<名前>` を `~/.claude/skills/` にコピー | 下記 |
-| Claude.ai | `dist/<名前>.zip` を「設定 → Capabilities（機能）→ Skills」からアップロード | 下記 |
+| Claude.ai | `dist/<名前>.zip` を「設定 → Capabilities（機能）→ Skills」からアップロード（3 つとも） | 下記 |
 | ChatGPT | Skills 機能に zip をアップロード、またはカスタム GPT・プロジェクトに指示＋ナレッジを設定 | [docs/platforms.md](docs/platforms.md#chatgpt) |
 | Gemini | Gem に指示＋ナレッジを設定、または Gemini CLI にスキルとして追加 | [docs/platforms.md](docs/platforms.md#gemini) |
 | OpenAI Codex | `skills/<名前>` を `~/.agents/skills/` にコピー | [docs/platforms.md](docs/platforms.md#openai-codex方式-a) |
-| その他・API | `dist/<名前>/all-in-one.md` をシステムプロンプトに入れる | [docs/platforms.md](docs/platforms.md) |
+| その他・API | `dist/all-in-one.md` をシステムプロンプトに入れる | [docs/platforms.md](docs/platforms.md) |
 
 ### Claude Code
 
@@ -82,50 +51,86 @@ benron-skill/
 /plugin install benron-skills@benron-skill
 ```
 
-手動で入れる場合は、`skills/<名前>` フォルダを次のどちらかにコピーします。
+手動で入れる場合は、`skills/` の各フォルダを次のどちらかにコピーします。
 
 - 個人用: `~/.claude/skills/<名前>/`
 - プロジェクト用: `<プロジェクト>/.claude/skills/<名前>/`
 
 ### Claude.ai（Web / デスクトップアプリ）
 
-`dist/<名前>.zip` をダウンロードし、設定の「Capabilities（機能）→ Skills」からアップロードします。
+`dist/research.zip`・`dist/analysis.zip`・`dist/argument.zip` をダウンロードし、設定の「Capabilities（機能）→ Skills」からアップロードします。
 
-## スキル一覧
+> research にはウェブ検索・ページ取得の機能が必要です。機能がない環境では、エージェントはその旨を伝え、記憶で答えません。
 
-| スキル | 概要 |
+## ベンチマーク（/test）
+
+スキルを変えたときに出力が良くなったかを、**スキルなし／現在のスキル／過去の版** で比べて測ります。
+Claude Code でこのリポジトリを開き、次のように実行します（詳しくは [tools/bench/README.md](tools/bench/README.md)）。
+
+```
+/test research                  # スキルなし と 現在のスキル を比べる
+/test analysis --compare main   # main 時点のスキルとも比べる
+```
+
+課題と指標は各スキルの `evals/eval.json` に書きます。結果は `benchmarks/<スキル>/<日付>-<label>/` に残ります。
+
+![research スキルの効果（第2回）](benchmarks/research/2026-12-07-v2/summary.png)
+
+これまでの結果：[research 第 2 回](benchmarks/research/2026-12-07-v2/README.md)（5 課題中 4 課題で 1 位。反証・既存施策の扱い 2.0 → 4.6／5。一方で数値の正確さは旧版を下回った）／[第 1 回](benchmarks/research/2026-12-07-v1/README.md)。
+いずれも分割前の 1 つのスキル（旧名 `benron-research`）で測ったものです。
+
+## リポジトリ構成
+
+```
+benron-skill/
+├── skills/                    # スキル本体（1 フォルダ＝1 スキル）
+│   ├── research/
+│   │   ├── SKILL.md           #   入口（エージェントが最初に読む）
+│   │   ├── references/        #   詳しい手順（common.md・handoff.md は shared/ から自動コピー）
+│   │   ├── templates/         #   出力の雛形
+│   │   └── evals/eval.json    #   ベンチマークの課題と指標
+│   ├── analysis/              #   （同じ構成）
+│   └── argument/              #   （同じ構成）
+├── shared/
+│   ├── common.md              # 全スキル共通の指示（範囲の確認・事実と推論の分離・モードなど）
+│   └── handoff.md             # 成果物の番号（C・R・G・A・U・P・Q）と受け渡し
+├── template/                  # 新しいスキルの雛形（evals/ を含む）
+├── tools/
+│   ├── build.py               # 共通の指示のコピー・構成チェック・dist/ の生成
+│   └── bench/                 # ベンチマークの仕組み（/test から使う）
+├── .claude/commands/test.md   # /test コマンド
+├── benchmarks/<スキル>/<日付>-<label>/   # ベンチマークの結果
+├── dist/                      # 配布物（tools/build.py が生成。直接編集しない）
+│   ├── <名前>.zip             #   スキルとしてアップロードする zip
+│   ├── gpt-gem/               #   カスタム GPT・Gem 用（3 段階をまとめた指示文＋ナレッジ 3 ファイル）
+│   └── all-in-one.md          #   1 ファイル版
+├── docs/platforms.md          # ChatGPT・Gemini・Codex での使い方
+├── .claude-plugin/marketplace.json
+├── CONTRIBUTING.md            # スキルの追加・修正の手順
+└── CLAUDE.md                  # このリポジトリで作業する AI エージェント向けの指示
+```
+
+### スキルの書き方
+
+全スキルに共通する指示は [`shared/`](shared/) に 1 か所だけ書き、各スキルの `SKILL.md` にはそのスキル固有のことだけを、次の見出しで書きます。
+
+| 見出し | 内容 |
 | --- | --- |
-| [`benron-research`](skills/benron-research/SKILL.md) | 弁論の根拠となるデータの収集・裏付け・出典確認 |
+| `name` / `description` | スキル名と、いつ使うか |
+| `## Scope` | 目的と対象外（どの段階に任せるか） |
+| `## Inputs` | 要る入力と、足りないときの既定値 |
+| `## Output` | 出力の形式と番号 |
+| `## Rules` | このスキル固有の「しない → 代わりにこうする」 |
+| `## Workflow` | 手順（quick で省く手順に印を付ける） |
+| `## References` | 参照資料と読むタイミング |
+| `## Failure modes` / `## Checklist` | 任意。想定される失敗と対策、固有の点検項目 |
 
-### benron-research が解決したい課題
-
-汎用のリサーチ AI（ウェブ検索付きの AI や Deep Research 系）が抱える構造的な課題を、次の 3 つの核で解決します。
-
-| 核 | 解決する課題 | 参照資料 |
-| --- | --- | --- |
-| ① **一次資料優先の検索** | 二次情報・SEO 記事への偏り／ユーザーの言葉をそのまま検索する単調さ／改正前の法令や古い統計との混同 | [search-strategy.md](skills/benron-research/references/search-strategy.md) |
-| ② **反証・既存施策の強制探索** | ユーザーの仮説を肯定する情報ばかり集める迎合バイアス | [counter-evidence.md](skills/benron-research/references/counter-evidence.md) |
-| ③ **事実・推論・未確認の分離** | 要約止まりで原因や因果を整理しない／分かっていないことを隠す | [analysis.md](skills/benron-research/references/analysis.md) |
-
-あわせて、次の課題にも手順と出力形式で対応しています。
-
-| 課題 | 対応 |
-| --- | --- |
-| 引用の粒度が粗い（URL を末尾に並べるだけ） | 主張 ID ごとに資料名・時点・ページ／表番号・原文を付ける（[verification.md](skills/benron-research/references/verification.md)） |
-| 数値・定義の取り違え | 時点・単位・対象・母数・定義・方法の「台帳」を作り、揃っていない数字は比較しない |
-| 使い道との断絶 | 弁論のどこで使うか（出口）から逆算して要件を作り、原稿用の一文・想定問答まで出力する（[request-brief.md](skills/benron-research/references/request-brief.md)） |
-| 調査の途中で最初の制約を忘れる | ユーザーの制約を要件に書き写し、各段階の始めと報告前に読み直す |
-
-![benron-research スキルの効果（第2回）](benchmarks/2026-12-research-v2/summary.png)
-
-効果測定の結果は [benchmarks/2026-12-research-v2](benchmarks/2026-12-research-v2/README.md) を参照してください（5 課題中 4 課題で新スキルが 1 位。反証・既存施策の扱い 2.0 → 4.6／5。一方で数値の正確さは旧スキルを下回った）。第 1 回は [benchmarks/2026-12-research](benchmarks/2026-12-research/README.md)。
-
-> リサーチにはウェブ検索・ページ取得の機能が必要です。機能がない環境では、エージェントはその旨を伝え、記憶で答えません。
+`python3 tools/build.py` で `shared/` が各スキルの `references/` にコピーされるため、スキルのフォルダは単体で（zip や GPT・Gem でも）動きます。必須の見出し・リンク切れ・`evals/eval.json` の有無も同じスクリプトで確認します。
 
 ## 今後の作業
 
-1. `skills/benron-research/references/source-reliability.md` に、よく扱うテーマで頼りにしている発行元を追記する
-2. 実際の調査依頼で使い、期待と違った点を `SKILL.md` / `references/` に反映する
-3. 第 2 回ベンチマーク後の改善（原稿用の数値の 2 回照合、最新版確認の証拠、簡易モード）の効果を、ページを開ける環境で測り直す
+1. analysis・argument の初回ベンチマークを取る（`/test analysis`・`/test argument`）
+2. `skills/research/references/source-reliability.md` に、よく扱うテーマで頼りにしている発行元を追記する
+3. 実際の弁論準備で使い、期待と違った点を各スキルに反映する
 
 詳しくは [CONTRIBUTING.md](CONTRIBUTING.md) を参照してください。
