@@ -1,0 +1,21 @@
+{
+  "name": "benron-skill",
+  "owner": {
+    "name": "ryota-murakami-dev"
+  },
+  "metadata": {
+    "description": "弁論作成を支援する Agent Skill 集",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "benron-skills",
+      "description": "弁論原稿の作成・推敲・講評を行うスキル",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/benron"
+      ]
+    }
+  ]
+}
