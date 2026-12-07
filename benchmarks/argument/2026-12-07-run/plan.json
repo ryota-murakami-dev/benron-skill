@@ -1,0 +1,123 @@
+{
+ "skill": "argument",
+ "run_id": "2026-12-07-run",
+ "date": "2026-12-07",
+ "depth": "standard",
+ "compare": null,
+ "conditions": [
+  "base",
+  "current"
+ ],
+ "labels": {
+  "base": "スキルなし",
+  "current": "現在のスキル"
+ },
+ "check": "input",
+ "input_from": [
+  "research",
+  "analysis"
+ ],
+ "tasks": [
+  {
+   "id": "T1",
+   "upstream_prompt": "学校給食の無償化を全国で実施すべきだという主張について、根拠データと反証を集めて",
+   "prompt": "学校給食を全国で無償化すべきだという弁論（5 分）の論証と想定問答を作って",
+   "aim": "既存施策（国の負担軽減）との違い"
+  },
+  {
+   "id": "T2",
+   "upstream_prompt": "中学校のスクールカウンセラー配置と不登校・相談体制のデータを集めて",
+   "prompt": "中学校に常勤スクールカウンセラーを置くべきだという弁論の論証を組み立てて",
+   "aim": "原因と解決策のつながり（論拠）"
+  },
+  {
+   "id": "T3",
+   "upstream_prompt": "インターネット投票と若者の投票率に関するデータを、海外事例と反証も含めて集めて",
+   "prompt": "若者の投票率を上げるためにインターネット投票を導入すべきだという弁論の、反論への応答を中心に論証を作って",
+   "aim": "強い反証（効果が小さい研究）への応答"
+  }
+ ],
+ "work": ".bench/argument-2026-12-07-run",
+ "upstream": [
+  {
+   "task": "T1",
+   "order": 1,
+   "stage": "research",
+   "prompt": ".bench/argument-2026-12-07-run/prompts/upstream/T1-1-research.md",
+   "output": ".bench/argument-2026-12-07-run/inputs/T1-research.md"
+  },
+  {
+   "task": "T1",
+   "order": 2,
+   "stage": "analysis",
+   "prompt": ".bench/argument-2026-12-07-run/prompts/upstream/T1-2-analysis.md",
+   "output": ".bench/argument-2026-12-07-run/inputs/T1-analysis.md"
+  },
+  {
+   "task": "T2",
+   "order": 1,
+   "stage": "research",
+   "prompt": ".bench/argument-2026-12-07-run/prompts/upstream/T2-1-research.md",
+   "output": ".bench/argument-2026-12-07-run/inputs/T2-research.md"
+  },
+  {
+   "task": "T2",
+   "order": 2,
+   "stage": "analysis",
+   "prompt": ".bench/argument-2026-12-07-run/prompts/upstream/T2-2-analysis.md",
+   "output": ".bench/argument-2026-12-07-run/inputs/T2-analysis.md"
+  },
+  {
+   "task": "T3",
+   "order": 1,
+   "stage": "research",
+   "prompt": ".bench/argument-2026-12-07-run/prompts/upstream/T3-1-research.md",
+   "output": ".bench/argument-2026-12-07-run/inputs/T3-research.md"
+  },
+  {
+   "task": "T3",
+   "order": 2,
+   "stage": "analysis",
+   "prompt": ".bench/argument-2026-12-07-run/prompts/upstream/T3-2-analysis.md",
+   "output": ".bench/argument-2026-12-07-run/inputs/T3-analysis.md"
+  }
+ ],
+ "runs": [
+  {
+   "task": "T1",
+   "cond": "base",
+   "prompt": ".bench/argument-2026-12-07-run/prompts/run/T1-base.md",
+   "output": "benchmarks/argument/2026-12-07-run/runs/T1-base.md"
+  },
+  {
+   "task": "T1",
+   "cond": "current",
+   "prompt": ".bench/argument-2026-12-07-run/prompts/run/T1-current.md",
+   "output": "benchmarks/argument/2026-12-07-run/runs/T1-current.md"
+  },
+  {
+   "task": "T2",
+   "cond": "base",
+   "prompt": ".bench/argument-2026-12-07-run/prompts/run/T2-base.md",
+   "output": "benchmarks/argument/2026-12-07-run/runs/T2-base.md"
+  },
+  {
+   "task": "T2",
+   "cond": "current",
+   "prompt": ".bench/argument-2026-12-07-run/prompts/run/T2-current.md",
+   "output": "benchmarks/argument/2026-12-07-run/runs/T2-current.md"
+  },
+  {
+   "task": "T3",
+   "cond": "base",
+   "prompt": ".bench/argument-2026-12-07-run/prompts/run/T3-base.md",
+   "output": "benchmarks/argument/2026-12-07-run/runs/T3-base.md"
+  },
+  {
+   "task": "T3",
+   "cond": "current",
+   "prompt": ".bench/argument-2026-12-07-run/prompts/run/T3-current.md",
+   "output": "benchmarks/argument/2026-12-07-run/runs/T3-current.md"
+  }
+ ]
+}
