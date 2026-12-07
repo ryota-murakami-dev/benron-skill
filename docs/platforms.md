@@ -9,7 +9,7 @@
 | **B. 指示＋ナレッジとして入れる** | ChatGPT のカスタム GPT・プロジェクト、Gemini の Gem | `dist/<スキル名>/instructions.md` と `dist/<スキル名>/knowledge/` |
 | **C. 1 ファイルで渡す** | ファイルを添付できない環境、API のシステムプロンプト | `dist/<スキル名>/all-in-one.md` |
 
-`dist/` 以下は `skills/` から自動生成したものです（`python3 scripts/build.py`）。
+`dist/` 以下は `skills/` から自動生成したものです（`python3 scripts/build.py`）。ナレッジには全スキル共通の指示書 `common.md` も含まれるので、必ず一緒にアップロードしてください。
 GitHub の画面から各ファイルを開き、「Download raw file」でダウンロードできます。
 
 > 各サービスの画面や上限は変わることがあります。手順どおりに見つからない場合は、各サービスのヘルプを確認してください（2026 年 12 月時点の情報）。
