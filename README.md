@@ -112,6 +112,6 @@ description: 弁論・スピーチ・主張文の根拠となる統計・デー�
 
 1. `skills/benron-research/references/source-reliability.md` に、よく扱うテーマで頼りにしている発行元を追記する
 2. 実際の調査依頼で使い、期待と違った点を `SKILL.md` / `references/` に反映する
-3. 第 2 回ベンチマークで見つかった弱点（数値の正確さ、鮮度、所要時間）を改善する
+3. 第 2 回ベンチマーク後の改善（原稿用の数値の 2 回照合、最新版確認の証拠、簡易モード）の効果を、ページを開ける環境で測り直す
 
 詳しくは [CONTRIBUTING.md](CONTRIBUTING.md) を参照してください。
