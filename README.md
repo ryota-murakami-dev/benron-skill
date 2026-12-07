@@ -28,7 +28,7 @@ benron-skill/
 │   └── platforms.md              # ChatGPT・Gemini・Codex での使い方
 ├── scripts/
 │   └── build.py                  # dist/ の生成スクリプト
-├── benchmarks/                   # スキルの効果測定（スキルあり／なしの比較）
+├── benchmarks/                   # スキルの効果測定（第 1 回・第 2 回）
 └── template/
     └── SKILL.md                  # 新しいスキルを作るときの雛形
 ```
@@ -102,9 +102,9 @@ description: 弁論・スピーチ・主張文の根拠となる統計・デー�
 | 使い道との断絶 | 弁論のどこで使うか（出口）から逆算して要件を作り、原稿用の一文・想定問答まで出力する（[request-brief.md](skills/benron-research/references/request-brief.md)） |
 | 調査の途中で最初の制約を忘れる | ユーザーの制約を要件に書き写し、各段階の始めと報告前に読み直す |
 
-![benron-research スキルの効果](benchmarks/2026-12-research/summary.png)
+![benron-research スキルの効果（第2回）](benchmarks/2026-12-research-v2/summary.png)
 
-効果測定の結果は [benchmarks/2026-12-research](benchmarks/2026-12-research/README.md) を参照してください（改訂前の版で測定。4 課題すべてでスキルありが勝利、事実誤り 1 → 0 件、URL 付与率 61% → 97%）。
+効果測定の結果は [benchmarks/2026-12-research-v2](benchmarks/2026-12-research-v2/README.md) を参照してください（5 課題中 4 課題で新スキルが 1 位。反証・既存施策の扱い 2.0 → 4.6／5。一方で数値の正確さは旧スキルを下回った）。第 1 回は [benchmarks/2026-12-research](benchmarks/2026-12-research/README.md)。
 
 > リサーチにはウェブ検索・ページ取得の機能が必要です。機能がない環境では、エージェントはその旨を伝え、記憶で答えません。
 
@@ -112,6 +112,6 @@ description: 弁論・スピーチ・主張文の根拠となる統計・デー�
 
 1. `skills/benron-research/references/source-reliability.md` に、よく扱うテーマで頼りにしている発行元を追記する
 2. 実際の調査依頼で使い、期待と違った点を `SKILL.md` / `references/` に反映する
-3. 改訂後のスキルでベンチマークを取り直し、効果を確かめる
+3. 第 2 回ベンチマークで見つかった弱点（数値の正確さ、鮮度、所要時間）を改善する
 
 詳しくは [CONTRIBUTING.md](CONTRIBUTING.md) を参照してください。
