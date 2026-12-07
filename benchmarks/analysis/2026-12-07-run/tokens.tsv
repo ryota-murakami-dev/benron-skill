@@ -1,0 +1,13 @@
+skill	phase	task	cond	tokens	tools	ms
+analysis	upstream-research	T2	-	140032	41	230479
+analysis	upstream-research	T1	-	127995	29	240346
+analysis	upstream-research	T3	-	149583	40	284304
+analysis	run	T2	base	85389	3	71349
+analysis	run	T1	base	84873	3	76843
+analysis	run	T3	base	86405	3	63450
+analysis	run	T2	current	97457	4	113238
+analysis	run	T1	current	99651	4	147738
+analysis	run	T3	current	100269	5	120917
+analysis	grade	T2	-	101767	7	45222
+analysis	grade	T3	-	103146	7	47893
+analysis	grade	T1	-	98666	6	48288
