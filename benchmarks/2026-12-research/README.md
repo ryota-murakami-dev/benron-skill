@@ -6,6 +6,8 @@
 
 ## 結論
 
+![benron-research スキルの効果](summary.png)
+
 **スキルありが 4 課題すべてで勝利**（総合スコア平均 8.00 vs 6.75 / 10）。
 
 差が大きかったのは、ユーザーが挙げた課題のうち「**信ぴょう性**」に関わる部分です。
@@ -117,4 +119,5 @@ base の誤りと確認不能の例:
 - [runs/](runs/)：調査役の出力（`T{n}-base.md` / `T{n}-skill.md`）
 - [grades/](grades/)：採点結果と事実確認の明細（A/B の対応は `blind-mapping.json`）
 - [prompts/](prompts/)：調査役・採点者への指示
+- [summary.png](summary.png)：結果のグラフ（[chart/](chart/) の build.py で HTML を生成し、shot.js で画像化）
 - [metrics.py](metrics.py)：機械的な指標の算出スクリプト（`python3 metrics.py runs`）
