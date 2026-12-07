@@ -15,6 +15,10 @@ benron-skill/
 ├── .claude-plugin/
 │   └── marketplace.json          # Claude Code のプラグインとしてインストールするための定義
 ├── skills/
+│   ├── benron-research/          # リサーチスキル（根拠データの収集・裏付け）
+│   │   ├── SKILL.md
+│   │   ├── references/           #   要件化・探索・出典の信頼度・裏付け確認の手順
+│   │   └── templates/            #   リサーチ要件と報告書の雛形
 │   └── benron/                   # 弁論作成スキル本体
 │       ├── SKILL.md              # スキルの入口（エージェントが最初に読むファイル）
 │       ├── references/           # 必要に応じて読み込まれる詳細資料
@@ -73,12 +77,24 @@ Skills API を使ってアップロードするか、スキル機能のないエ
 
 | スキル | 概要 |
 | --- | --- |
+| [`benron-research`](skills/benron-research/SKILL.md) | 弁論の根拠となるデータの収集・裏付け・出典確認 |
 | [`benron`](skills/benron/SKILL.md) | 弁論原稿の作成・推敲・講評 |
+
+### benron-research が解決したい課題
+
+| 課題 | スキルでの対策 |
+| --- | --- |
+| 欲しいデータを集められない（自分で調べると出てくる） | 1 つのデータにつき言い換え・公式用語・英語で 5 通り以上検索し、一次資料の発行元を直接探し、ページ・PDF を開いて読む。打ち切り基準を定義 |
+| 信ぴょう性に欠けるデータを出す | 記憶から数字を出すことを禁止。出典の 5 点セット（資料名・発行者・年・URL・原文）を必須にし、信頼度 A〜D と裏付けの強さを判定 |
+| プロンプトを正確に書かないと欲しいデータが来ない | 短い依頼から「弁論で何に使うか」を推定し、規模・推移・比較・原因などの必要データに分解したリサーチ要件をエージェント自身が作る |
+
+> リサーチにはウェブ検索・ページ取得の機能が必要です。機能がない環境では、エージェントはその旨を伝え、記憶で答えません。
 
 ## 今後の作業
 
-1. `skills/benron/references/style-guide.md` に私たちの文体・語り口を具体的に書き込む
-2. `skills/benron/examples/` に、お手本となる過去の弁論を追加する
-3. 実際に生成させた出力を比較し、ずれた点を `SKILL.md` / `references/` に反映する
+1. `skills/benron-research/references/source-reliability.md` に、よく扱うテーマで頼りにしている発行元を追記する
+2. `skills/benron/references/style-guide.md` に私たちの文体・語り口を具体的に書き込む
+3. `skills/benron/examples/` に、お手本となる過去の弁論を追加する
+4. 実際に生成させた出力を比較し、ずれた点を `SKILL.md` / `references/` に反映する
 
 詳しくは [CONTRIBUTING.md](CONTRIBUTING.md) を参照してください。
