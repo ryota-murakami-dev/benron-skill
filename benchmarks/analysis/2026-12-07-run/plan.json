@@ -1,0 +1,118 @@
+{
+ "skill": "analysis",
+ "run_id": "2026-12-07-run",
+ "date": "2026-12-07",
+ "depth": "standard",
+ "compare": null,
+ "conditions": [
+  "base",
+  "current"
+ ],
+ "labels": {
+  "base": "スキルなし",
+  "current": "現在のスキル"
+ },
+ "check": "input",
+ "input_from": [
+  "research"
+ ],
+ "tasks": [
+  {
+   "id": "T1",
+   "upstream_prompt": "日本の不登校の現状と原因を示すデータを集めて",
+   "prompt": "集めた不登校のデータから何が言えるか分析して",
+   "aim": "推移の読み取り・原因の構造"
+  },
+  {
+   "id": "T2",
+   "upstream_prompt": "SNSが若者のメンタルに悪影響を与えている根拠データと反証を集めて",
+   "prompt": "SNSが若者のメンタルに悪影響だと言えるのか、集めたデータから分析して",
+   "aim": "相関と因果・反証の評価"
+  },
+  {
+   "id": "T3",
+   "upstream_prompt": "日本と主要国の若者の投票率のデータを集めて",
+   "prompt": "日本の若者の投票率は他国と比べて低いと言えるか分析して",
+   "aim": "国際比較の妥当性"
+  }
+ ],
+ "work": ".bench/analysis-2026-12-07-run",
+ "upstream": [
+  {
+   "task": "T1",
+   "order": 1,
+   "stage": "research",
+   "prompt": ".bench/analysis-2026-12-07-run/prompts/upstream/T1-1-research.md",
+   "output": ".bench/analysis-2026-12-07-run/inputs/T1-research.md"
+  },
+  {
+   "task": "T2",
+   "order": 1,
+   "stage": "research",
+   "prompt": ".bench/analysis-2026-12-07-run/prompts/upstream/T2-1-research.md",
+   "output": ".bench/analysis-2026-12-07-run/inputs/T2-research.md"
+  },
+  {
+   "task": "T3",
+   "order": 1,
+   "stage": "research",
+   "prompt": ".bench/analysis-2026-12-07-run/prompts/upstream/T3-1-research.md",
+   "output": ".bench/analysis-2026-12-07-run/inputs/T3-research.md"
+  }
+ ],
+ "runs": [
+  {
+   "task": "T1",
+   "cond": "base",
+   "prompt": ".bench/analysis-2026-12-07-run/prompts/run/T1-base.md",
+   "output": "benchmarks/analysis/2026-12-07-run/runs/T1-base.md"
+  },
+  {
+   "task": "T1",
+   "cond": "current",
+   "prompt": ".bench/analysis-2026-12-07-run/prompts/run/T1-current.md",
+   "output": "benchmarks/analysis/2026-12-07-run/runs/T1-current.md"
+  },
+  {
+   "task": "T2",
+   "cond": "base",
+   "prompt": ".bench/analysis-2026-12-07-run/prompts/run/T2-base.md",
+   "output": "benchmarks/analysis/2026-12-07-run/runs/T2-base.md"
+  },
+  {
+   "task": "T2",
+   "cond": "current",
+   "prompt": ".bench/analysis-2026-12-07-run/prompts/run/T2-current.md",
+   "output": "benchmarks/analysis/2026-12-07-run/runs/T2-current.md"
+  },
+  {
+   "task": "T3",
+   "cond": "base",
+   "prompt": ".bench/analysis-2026-12-07-run/prompts/run/T3-base.md",
+   "output": "benchmarks/analysis/2026-12-07-run/runs/T3-base.md"
+  },
+  {
+   "task": "T3",
+   "cond": "current",
+   "prompt": ".bench/analysis-2026-12-07-run/prompts/run/T3-current.md",
+   "output": "benchmarks/analysis/2026-12-07-run/runs/T3-current.md"
+  }
+ ],
+ "grades": [
+  {
+   "task": "T1",
+   "prompt": ".bench/analysis-2026-12-07-run/prompts/grade/T1.md",
+   "output": "benchmarks/analysis/2026-12-07-run/grades/T1.md"
+  },
+  {
+   "task": "T2",
+   "prompt": ".bench/analysis-2026-12-07-run/prompts/grade/T2.md",
+   "output": "benchmarks/analysis/2026-12-07-run/grades/T2.md"
+  },
+  {
+   "task": "T3",
+   "prompt": ".bench/analysis-2026-12-07-run/prompts/grade/T3.md",
+   "output": "benchmarks/analysis/2026-12-07-run/grades/T3.md"
+  }
+ ]
+}

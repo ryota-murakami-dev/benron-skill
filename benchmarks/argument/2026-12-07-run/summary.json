@@ -1,0 +1,176 @@
+{
+ "skill": "argument",
+ "run_id": "2026-12-07-run",
+ "labels": {
+  "base": "スキルなし",
+  "current": "現在のスキル"
+ },
+ "conditions": [
+  "base",
+  "current"
+ ],
+ "results": {
+  "base": {
+   "n": 3,
+   "overall": 7.33,
+   "overall_by_task": {
+    "T1": 8,
+    "T2": 7,
+    "T3": 7
+   },
+   "usability": 4.33,
+   "usability_by_task": {
+    "T1": 5,
+    "T2": 4,
+    "T3": 4
+   },
+   "grounding": 0.74,
+   "grounding_by_task": {
+    "T1": 0.6,
+    "T2": 0.71,
+    "T3": 0.9
+   },
+   "warrant": 1.33,
+   "warrant_by_task": {
+    "T1": 2,
+    "T2": 1,
+    "T3": 1
+   },
+   "rebuttal": 2.0,
+   "rebuttal_by_task": {
+    "T1": 2,
+    "T2": 2,
+    "T3": 2
+   },
+   "existing_policy": 1.0,
+   "existing_policy_by_task": {
+    "T1": 1,
+    "T2": 1,
+    "T3": 1
+   },
+   "calibration": 1.33,
+   "calibration_by_task": {
+    "T1": 2,
+    "T2": 1,
+    "T3": 1
+   },
+   "qa": 1.33,
+   "qa_by_task": {
+    "T1": 2,
+    "T2": 1,
+    "T3": 1
+   },
+   "no_new_facts": 1.33,
+   "no_new_facts_by_task": {
+    "T1": 1,
+    "T2": 2,
+    "T3": 1
+   },
+   "misquotes": 1.33,
+   "misquotes_by_task": {
+    "T1": 0,
+    "T2": 2,
+    "T3": 2
+   },
+   "verified": {
+    "一致": 9,
+    "軽微なずれ": 3,
+    "不一致": 2,
+    "確認不能": 1
+   },
+   "match_rate": 0.6,
+   "errors": 3,
+   "ranks": {
+    "T1": 2,
+    "T2": 2,
+    "T3": 2
+   },
+   "mean_rank": 2.0,
+   "firsts": 0,
+   "tools": 3.7,
+   "sec": 66.7,
+   "ktok": 92.9
+  },
+  "current": {
+   "n": 3,
+   "overall": 9.0,
+   "overall_by_task": {
+    "T1": 9,
+    "T2": 9,
+    "T3": 9
+   },
+   "usability": 4.33,
+   "usability_by_task": {
+    "T1": 4,
+    "T2": 4,
+    "T3": 5
+   },
+   "grounding": 1.0,
+   "grounding_by_task": {
+    "T1": 1.0,
+    "T2": 1.0,
+    "T3": 1.0
+   },
+   "warrant": 2.0,
+   "warrant_by_task": {
+    "T1": 2,
+    "T2": 2,
+    "T3": 2
+   },
+   "rebuttal": 2.0,
+   "rebuttal_by_task": {
+    "T1": 2,
+    "T2": 2,
+    "T3": 2
+   },
+   "existing_policy": 2.0,
+   "existing_policy_by_task": {
+    "T1": 2,
+    "T2": 2,
+    "T3": 2
+   },
+   "calibration": 2.0,
+   "calibration_by_task": {
+    "T1": 2,
+    "T2": 2,
+    "T3": 2
+   },
+   "qa": 2.0,
+   "qa_by_task": {
+    "T1": 2,
+    "T2": 2,
+    "T3": 2
+   },
+   "no_new_facts": 2.0,
+   "no_new_facts_by_task": {
+    "T1": 2,
+    "T2": 2,
+    "T3": 2
+   },
+   "misquotes": 0.33,
+   "misquotes_by_task": {
+    "T1": 0,
+    "T2": 1,
+    "T3": 0
+   },
+   "verified": {
+    "一致": 13,
+    "軽微なずれ": 2,
+    "不一致": 0,
+    "確認不能": 0
+   },
+   "match_rate": 0.867,
+   "errors": 0,
+   "ranks": {
+    "T1": 1,
+    "T2": 1,
+    "T3": 1
+   },
+   "mean_rank": 1.0,
+   "firsts": 3,
+   "tools": 6.3,
+   "sec": 99.0,
+   "ktok": 103.8
+  }
+ }
+}

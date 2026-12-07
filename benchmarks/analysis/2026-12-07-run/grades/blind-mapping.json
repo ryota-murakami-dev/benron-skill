@@ -1,0 +1,14 @@
+{
+ "T1": {
+  "A": "current",
+  "B": "base"
+ },
+ "T2": {
+  "A": "base",
+  "B": "current"
+ },
+ "T3": {
+  "A": "base",
+  "B": "current"
+ }
+}

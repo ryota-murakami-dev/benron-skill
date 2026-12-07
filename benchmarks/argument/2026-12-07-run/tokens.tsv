@@ -1,0 +1,16 @@
+skill	phase	task	cond	tokens	tools	ms
+argument	upstream-research	T3	-	138120	36	219992
+argument	upstream-research	T2	-	131169	33	222659
+argument	upstream-research	T1	-	133286	33	235100
+argument	upstream-analysis	T3	-	94677	4	89595
+argument	upstream-analysis	T2	-	95924	4	110879
+argument	upstream-analysis	T1	-	95775	4	110328
+argument	run	T3	base	92343	4	66452
+argument	run	T2	base	92804	4	69120
+argument	run	T1	base	93516	3	65253
+argument	run	T3	current	104402	7	102458
+argument	run	T2	current	102681	6	100222
+argument	run	T1	current	104242	6	95439
+argument	grade	T3	-	106789	6	42889
+argument	grade	T1	-	109585	9	45364
+argument	grade	T2	-	108149	6	58445

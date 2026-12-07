@@ -3,7 +3,8 @@
 
 使い方（/test コマンドから呼ばれる。手でも実行できる）:
   python3 tools/bench/prepare.py init <skill> [--compare <git-ref>] [--compare-path <path>]
-                                      [--quick] [--label <label>] [--tasks T1,T2] [--no-base]
+                                      [--quick] [--label <label>] [--tasks T1,T2] [--no-base] [--base]
+                                      [--refresh-fixtures]
   python3 tools/bench/prepare.py blind <結果フォルダ>
 
 init が作るもの:
@@ -14,7 +15,7 @@ init が作るもの:
     skills/<条件>/<skill>/                  条件ごとのスキル
     skills/upstream/<stage>/               入力資料を作るための前段のスキル（現在の版）
     prompts/upstream/  prompts/run/        実行役への指示
-    inputs/                                前段が作った入力資料
+  benchmarks/<skill>/fixtures/             前段が作った入力資料（コミットし、次回から使い回す）
 
 blind が作るもの:
   grades/blind-mapping.json               匿名化の対応表（記号 → 条件）
@@ -97,7 +98,9 @@ def init(args):
     depth = "quick" if args.quick else "standard"
 
     # 条件ごとのスキル
-    conds = [] if args.no_base else ["base"]
+    # --compare のときは、スキルなしを既定で省く（過去の結果を基準にする）。--base で含める
+    with_base = args.base or (not args.compare and not args.no_base)
+    conds = ["base"] if with_base else []
     conds.append("current")
     skills_dir = work / "skills"
     (skills_dir / "current").mkdir(parents=True)
@@ -109,17 +112,22 @@ def init(args):
         snapshot_ref(args.compare, args.compare_path or f"skills/{args.skill}", skills_dir / "ref" / args.skill)
         labels["ref"] = f"{args.compare} 時点"
 
-    # 前段（入力資料づくり）
-    upstream = []
+    # 前段（入力資料づくり）。作った資料は benchmarks/<skill>/fixtures/ に保存し、次回から使い回す
+    upstream, reused = [], []
     stages = ev.get("input_from", [])
+    fixtures = ROOT / "benchmarks" / args.skill / "fixtures"
     if stages:
-        (work / "inputs").mkdir(parents=True)
-    for stage in stages:
-        shutil.copytree(ROOT / "skills" / stage, skills_dir / "upstream" / stage)
+        fixtures.mkdir(parents=True, exist_ok=True)
     for t in tasks:
         prev = []
         for i, stage in enumerate(stages):
-            out = work / "inputs" / f"{t['id']}-{stage}.md"
+            out = fixtures / f"{t['id']}-{stage}.md"
+            if out.exists() and not args.refresh_fixtures:
+                reused.append(str(out.relative_to(ROOT)))
+                prev.append(out)
+                continue
+            if not (skills_dir / "upstream" / stage).exists():
+                shutil.copytree(ROOT / "skills" / stage, skills_dir / "upstream" / stage)
             first = t.get("upstream_prompt", t["prompt"])
             prompt = first if i == 0 else f"手元の資料をもとに、{STAGE_TASKS.get(stage, stage)}（テーマ：{first}）"
             text = fill(
@@ -142,7 +150,7 @@ def init(args):
     (run / "runs").mkdir(parents=True)
     (run / "grades").mkdir()
     for t in tasks:
-        inputs = [work / "inputs" / f"{t['id']}-{s}.md" for s in stages]
+        inputs = [fixtures / f"{t['id']}-{s}.md" for s in stages]
         for c in conds:
             out = run / "runs" / f"{t['id']}-{c}.md"
             text = fill(
@@ -171,12 +179,13 @@ def init(args):
         "input_from": stages,
         "tasks": tasks,
         "work": str(work.relative_to(ROOT)),
+        "inputs": {t["id"]: [str((fixtures / f"{t['id']}-{s}.md").relative_to(ROOT)) for s in stages] for t in tasks},
         "upstream": upstream,
         "runs": runs,
     }
     (run / "plan.json").write_text(json.dumps(plan, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps({"run": str(run.relative_to(ROOT)), "work": plan["work"], "conditions": conds,
-                      "tasks": [t["id"] for t in tasks], "upstream_steps": len(upstream), "run_steps": len(runs)},
+                      "tasks": [t["id"] for t in tasks], "upstream_steps": len(upstream), "reused_fixtures": len(reused), "run_steps": len(runs)},
                      ensure_ascii=False, indent=1))
 
 
@@ -203,7 +212,7 @@ def blind(args):
             dest.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy(run / "runs" / f"{t['id']}-{c}.md", dest)
             answers.append(f"- 回答 {L}: {dest}")
-        inputs = [ROOT / u["output"] for u in plan["upstream"] if u["task"] == t["id"]]
+        inputs = [ROOT / p for p in plan.get("inputs", {}).get(t["id"], [])]
         rows = "".join(f"| {m['key']} | {m['desc']} |\n" for m in metrics)
         shape = ", ".join(f'"{L}": {{...指標...}}' for L in letters)
         out = run / "grades" / f"{t['id']}.md"
@@ -240,6 +249,8 @@ def main():
     a.add_argument("--label", help="結果フォルダ名の後半（既定 run / compare）")
     a.add_argument("--tasks", help="実行する課題の ID（カンマ区切り）")
     a.add_argument("--no-base", action="store_true", help="スキルなしの条件を省く")
+    a.add_argument("--base", action="store_true", help="--compare のときもスキルなしの条件を含める")
+    a.add_argument("--refresh-fixtures", action="store_true", help="保存済みの入力資料を使わず、前段から作り直す")
     b = sub.add_parser("blind")
     b.add_argument("run", help="結果フォルダ（benchmarks/<skill>/<日付>-<label>）")
     args = ap.parse_args()
