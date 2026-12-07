@@ -87,5 +87,22 @@
    "prompt": ".bench/analysis-2026-12-07-v2-compare/prompts/run/T3-ref.md",
    "output": "benchmarks/analysis/2026-12-07-v2-compare/runs/T3-ref.md"
   }
+ ],
+ "grades": [
+  {
+   "task": "T1",
+   "prompt": ".bench/analysis-2026-12-07-v2-compare/prompts/grade/T1.md",
+   "output": "benchmarks/analysis/2026-12-07-v2-compare/grades/T1.md"
+  },
+  {
+   "task": "T2",
+   "prompt": ".bench/analysis-2026-12-07-v2-compare/prompts/grade/T2.md",
+   "output": "benchmarks/analysis/2026-12-07-v2-compare/grades/T2.md"
+  },
+  {
+   "task": "T3",
+   "prompt": ".bench/analysis-2026-12-07-v2-compare/prompts/grade/T3.md",
+   "output": "benchmarks/analysis/2026-12-07-v2-compare/grades/T3.md"
+  }
  ]
 }
