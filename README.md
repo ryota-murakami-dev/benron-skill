@@ -86,7 +86,7 @@ Claude Code でこのリポジトリを開き、次のように実行します�
 
 #### research
 
-![research スキルの効果（第2回）](benchmarks/research/2026-12-07-v2/summary.png)
+![research スキルの効果：スキルあり vs スキルなし](benchmarks/research/2026-12-07-v2/summary-skill-vs-base.png)
 
 research の結果は、分割前の 1 つのスキル（旧名 `benron-research`）で測ったものです（[第 1 回](benchmarks/research/2026-12-07-v1/README.md)）。数値の正確さは旧版を下回りました。
 
