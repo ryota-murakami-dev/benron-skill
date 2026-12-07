@@ -85,15 +85,26 @@ description: 弁論・スピーチ・主張文の根拠となる統計・デー�
 
 ### benron-research が解決したい課題
 
-| 課題 | スキルでの対策 |
+汎用のリサーチ AI（ウェブ検索付きの AI や Deep Research 系）が抱える構造的な課題を、次の 3 つの核で解決します。
+
+| 核 | 解決する課題 | 参照資料 |
+| --- | --- | --- |
+| ① **一次資料優先の検索** | 二次情報・SEO 記事への偏り／ユーザーの言葉をそのまま検索する単調さ／改正前の法令や古い統計との混同 | [search-strategy.md](skills/benron-research/references/search-strategy.md) |
+| ② **反証・既存施策の強制探索** | ユーザーの仮説を肯定する情報ばかり集める迎合バイアス | [counter-evidence.md](skills/benron-research/references/counter-evidence.md) |
+| ③ **事実・推論・未確認の分離** | 要約止まりで原因や因果を整理しない／分かっていないことを隠す | [analysis.md](skills/benron-research/references/analysis.md) |
+
+あわせて、次の課題にも手順と出力形式で対応しています。
+
+| 課題 | 対応 |
 | --- | --- |
-| 欲しいデータを集められない（自分で調べると出てくる） | 1 つのデータにつき言い換え・公式用語・英語で 5 通り以上検索し、一次資料の発行元を直接探し、ページ・PDF を開いて読む。打ち切り基準を定義 |
-| 信ぴょう性に欠けるデータを出す | 記憶から数字を出すことを禁止。出典の 5 点セット（資料名・発行者・年・URL・原文）を必須にし、信頼度 A〜D と裏付けの強さを判定 |
-| プロンプトを正確に書かないと欲しいデータが来ない | 短い依頼から「弁論で何に使うか」を推定し、規模・推移・比較・原因などの必要データに分解したリサーチ要件をエージェント自身が作る |
+| 引用の粒度が粗い（URL を末尾に並べるだけ） | 主張 ID ごとに資料名・時点・ページ／表番号・原文を付ける（[verification.md](skills/benron-research/references/verification.md)） |
+| 数値・定義の取り違え | 時点・単位・対象・母数・定義・方法の「台帳」を作り、揃っていない数字は比較しない |
+| 使い道との断絶 | 弁論のどこで使うか（出口）から逆算して要件を作り、原稿用の一文・想定問答まで出力する（[request-brief.md](skills/benron-research/references/request-brief.md)） |
+| 調査の途中で最初の制約を忘れる | ユーザーの制約を要件に書き写し、各段階の始めと報告前に読み直す |
 
 ![benron-research スキルの効果](benchmarks/2026-12-research/summary.png)
 
-効果測定の結果は [benchmarks/2026-12-research](benchmarks/2026-12-research/README.md) を参照してください（4 課題すべてでスキルありが勝利、事実誤り 1 → 0 件、URL 付与率 61% → 97%）。
+効果測定の結果は [benchmarks/2026-12-research](benchmarks/2026-12-research/README.md) を参照してください（改訂前の版で測定。4 課題すべてでスキルありが勝利、事実誤り 1 → 0 件、URL 付与率 61% → 97%）。
 
 > リサーチにはウェブ検索・ページ取得の機能が必要です。機能がない環境では、エージェントはその旨を伝え、記憶で答えません。
 
@@ -101,6 +112,6 @@ description: 弁論・スピーチ・主張文の根拠となる統計・デー�
 
 1. `skills/benron-research/references/source-reliability.md` に、よく扱うテーマで頼りにしている発行元を追記する
 2. 実際の調査依頼で使い、期待と違った点を `SKILL.md` / `references/` に反映する
-3. ベンチマークで見つかった弱点（最新データの取りこぼし、報告書が長い）を改善する
+3. 改訂後のスキルでベンチマークを取り直し、効果を確かめる
 
 詳しくは [CONTRIBUTING.md](CONTRIBUTING.md) を参照してください。
