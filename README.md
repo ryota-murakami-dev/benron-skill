@@ -19,18 +19,22 @@ benron-skill/
 ├── skills/
 │   └── benron-research/          # リサーチスキル（根拠データの収集・裏付け）
 │       ├── SKILL.md              #   スキルの入口（エージェントが最初に読むファイル）
-│       ├── references/           #   要件化・探索・出典の信頼度・裏付け確認の手順
+│       ├── references/           #   要件化・探索・出典の信頼度・裏付け確認の手順（common.md は自動コピー）
 │       └── templates/            #   リサーチ要件と報告書の雛形
 ├── dist/                         # 配布物（scripts/build.py が skills/ から自動生成。直接編集しない）
 │   ├── <名前>.zip                #   スキルとしてアップロードする zip
 │   └── <名前>/                   #   カスタム GPT・Gem 用の指示文・ナレッジ・1 ファイル版
+├── shared/
+│   └── common.md                 # 全スキル共通の指示書（各スキルの references/common.md に自動コピー）
 ├── docs/
 │   └── platforms.md              # ChatGPT・Gemini・Codex での使い方
 ├── scripts/
 │   └── build.py                  # dist/ の生成スクリプト
 ├── benchmarks/                   # スキルの効果測定（第 1 回・第 2 回）
-└── template/
-    └── SKILL.md                  # 新しいスキルを作るときの雛形
+└── template/                     # 新しいスキルを作るときの雛形（スキル固有の項目だけを書く）
+    ├── SKILL.md
+    ├── references/
+    └── templates/
 ```
 
 ## スキルとは
@@ -39,14 +43,24 @@ benron-skill/
 `name`（スキル名）と `description`（いつ使うべきか）を書きます。エージェントは `description` を見て
 スキルを使うかどうかを判断し、使うと決めたときに本文と `references/` 以下の資料を読み込みます。
 
-```markdown
----
-name: benron-research
-description: 弁論・スピーチ・主張文の根拠となる統計・データ・事例…を調べるときに使う。...
----
+### 共通の指示書とスキル固有の指示
 
-# 本文（手順・規約・参照先）
-```
+全スキルに共通する指示（質問の仕方、事実と推論の分け方、standard / quick のモード、出力の基本形など）は
+[`shared/common.md`](shared/common.md) に 1 か所だけ書き、各スキルの `SKILL.md` にはそのスキル固有のことだけを書きます。
+
+| 見出し | 内容 |
+| --- | --- |
+| `name` / `description` | スキル名と、いつ使うか |
+| `## Scope` | 目的と対象外 |
+| `## Inputs` | このスキルで要る入力と、足りないときの既定値 |
+| `## Output` | 出力の形式と、弁論のどこで使うか |
+| `## Rules` | このスキル固有の「しない → 代わりにこうする」 |
+| `## Workflow` | 手順（quick で省く手順に印を付ける） |
+| `## References` | 参照資料と読むタイミング |
+| `## Failure modes` / `## Checklist` | 任意。想定される失敗と対策、固有の点検項目 |
+
+`shared/common.md` は `python3 scripts/build.py` で各スキルの `references/common.md` にコピーされるため、
+スキルのフォルダは単体で（zip や GPT・Gem でも）動きます。必須の見出しがあるかも同じスクリプトで確認します。
 
 ## 使い方
 

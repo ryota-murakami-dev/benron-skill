@@ -13,5 +13,5 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: dist/ が skills/ から生成された最新の内容か確認
+      - name: 共通の指示書の同期・スキルの構成・dist/ が最新かを確認
         run: python3 scripts/build.py --check
