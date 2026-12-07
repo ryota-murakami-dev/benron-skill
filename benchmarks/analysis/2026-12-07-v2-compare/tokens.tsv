@@ -1,0 +1,11 @@
+skill	phase	task	cond	tokens	tools	ms
+analysis	run	T1	current	93172	6	82089
+analysis	run	T2	current	98445	7	94013
+analysis	run	T3	ref	99851	8	94805
+analysis	run	T3	current	100506	9	96322
+analysis	run	T2	ref	97668	5	98192
+analysis	run	T1	ref	96829	7	111853
+analysis	grade	T3	-	39734	5	31285
+analysis	grade	T1	-	39424	5	33360
+analysis	grade	T2	-	38994	5	37848
+analysis	probe-bench-runner	T1	current	37844	8	71708

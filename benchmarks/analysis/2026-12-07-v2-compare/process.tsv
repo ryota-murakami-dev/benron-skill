@@ -1,0 +1,7 @@
+task	cond	tools	sec	ktok
+T1	current	6	82	93.2
+T2	current	7	94	98.4
+T3	ref	8	95	99.9
+T3	current	9	96	100.5
+T2	ref	5	98	97.7
+T1	ref	7	112	96.8
