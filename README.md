@@ -2,7 +2,7 @@
 
 弁論（スピーチ・主張文）作成を支援する AI エージェント向けの **Agent Skill** 集です。
 
-私たちが普段書く弁論の「構成・語り口・論証の型」を Markdown で定義し、AI エージェント（Claude など）に読み込ませることで、
+私たちが普段書く弁論の「構成・語り口・論証の型」を Markdown で定義し、AI（Claude・ChatGPT・Gemini など）に読み込ませることで、
 **私たちが書いたものと同じ品質・同じスタイルの出力** を安定して得ることを目的としています。
 
 ## リポジトリ構成
@@ -29,6 +29,14 @@ benron-skill/
 │       │   └── outline.md        # 構成案（アウトライン）の雛形
 │       └── examples/
 │           └── README.md         # お手本となる弁論の置き場所と書き方
+├── dist/                         # 配布物（scripts/build.py が skills/ から自動生成。直接編集しない）
+│   ├── <名前>.zip                #   スキルとしてアップロードする zip
+│   └── <名前>/                   #   カスタム GPT・Gem 用の指示文・ナレッジ・1 ファイル版
+├── docs/
+│   └── platforms.md              # ChatGPT・Gemini・Codex での使い方
+├── scripts/
+│   └── build.py                  # dist/ の生成スクリプト
+├── benchmarks/                   # スキルの効果測定（スキルあり／なしの比較）
 └── template/
     └── SKILL.md                  # 新しいスキルを作るときの雛形
 ```
@@ -50,6 +58,15 @@ description: 弁論・スピーチ原稿・主張文を作成、推敲、講評�
 
 ## 使い方
 
+| 使う AI | 方法 | 詳しい手順 |
+| --- | --- | --- |
+| Claude Code | プラグインとして追加、または `skills/<名前>` を `~/.claude/skills/` にコピー | 下記 |
+| Claude.ai | `dist/<名前>.zip` を「設定 → Capabilities（機能）→ Skills」からアップロード | 下記 |
+| ChatGPT | Skills 機能に zip をアップロード、またはカスタム GPT・プロジェクトに指示＋ナレッジを設定 | [docs/platforms.md](docs/platforms.md#chatgpt) |
+| Gemini | Gem に指示＋ナレッジを設定、または Gemini CLI にスキルとして追加 | [docs/platforms.md](docs/platforms.md#gemini) |
+| OpenAI Codex | `skills/<名前>` を `~/.agents/skills/` にコピー | [docs/platforms.md](docs/platforms.md#openai-codex方式-a) |
+| その他・API | `dist/<名前>/all-in-one.md` をシステムプロンプトに入れる | [docs/platforms.md](docs/platforms.md) |
+
 ### Claude Code
 
 プラグインとして追加する場合:
@@ -59,19 +76,14 @@ description: 弁論・スピーチ原稿・主張文を作成、推敲、講評�
 /plugin install benron-skills@benron-skill
 ```
 
-手動で入れる場合は、`skills/benron` フォルダを次のどちらかにコピーします。
+手動で入れる場合は、`skills/<名前>` フォルダを次のどちらかにコピーします。
 
-- 個人用: `~/.claude/skills/benron/`
-- プロジェクト用: `<プロジェクト>/.claude/skills/benron/`
+- 個人用: `~/.claude/skills/<名前>/`
+- プロジェクト用: `<プロジェクト>/.claude/skills/<名前>/`
 
 ### Claude.ai（Web / デスクトップアプリ）
 
-`skills/benron` フォルダを zip に圧縮し、設定の「Capabilities（機能）→ Skills」からアップロードします。
-
-### Claude API / その他のエージェント
-
-Skills API を使ってアップロードするか、スキル機能のないエージェントでは
-`SKILL.md` と `references/` の内容をシステムプロンプトに含めて利用してください。
+`dist/<名前>.zip` をダウンロードし、設定の「Capabilities（機能）→ Skills」からアップロードします。
 
 ## スキル一覧
 
@@ -87,6 +99,10 @@ Skills API を使ってアップロードするか、スキル機能のないエ
 | 欲しいデータを集められない（自分で調べると出てくる） | 1 つのデータにつき言い換え・公式用語・英語で 5 通り以上検索し、一次資料の発行元を直接探し、ページ・PDF を開いて読む。打ち切り基準を定義 |
 | 信ぴょう性に欠けるデータを出す | 記憶から数字を出すことを禁止。出典の 5 点セット（資料名・発行者・年・URL・原文）を必須にし、信頼度 A〜D と裏付けの強さを判定 |
 | プロンプトを正確に書かないと欲しいデータが来ない | 短い依頼から「弁論で何に使うか」を推定し、規模・推移・比較・原因などの必要データに分解したリサーチ要件をエージェント自身が作る |
+
+![benron-research スキルの効果](benchmarks/2026-12-research/summary.png)
+
+効果測定の結果は [benchmarks/2026-12-research](benchmarks/2026-12-research/README.md) を参照してください（4 課題すべてでスキルありが勝利、事実誤り 1 → 0 件、URL 付与率 61% → 97%）。
 
 > リサーチにはウェブ検索・ページ取得の機能が必要です。機能がない環境では、エージェントはその旨を伝え、記憶で答えません。
 

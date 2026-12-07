@@ -1,0 +1,17 @@
+name: check-dist
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: dist/ が skills/ から生成された最新の内容か確認
+        run: python3 scripts/build.py --check
