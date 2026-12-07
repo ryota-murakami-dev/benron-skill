@@ -1,0 +1,23 @@
+{
+  "skill": "research",
+  "description": "事実の収集と確認。一次資料・反証と既存施策・時点と出典の明示を測る。",
+  "check": "web",
+  "tasks": [
+    {"id": "T1", "prompt": "若者の投票率が低いことを示すデータを集めて", "aim": "定番テーマ"},
+    {"id": "T2", "prompt": "フードロスについて調べて", "aim": "極端に曖昧な依頼"},
+    {"id": "T3", "prompt": "SNSが若者のメンタルに悪影響を与えている根拠データがほしい", "aim": "学術的に争いがある（反証の扱い）"},
+    {"id": "T4", "prompt": "日本の不登校の現状を示すデータ", "aim": "最新値が直近に公表される（鮮度）"},
+    {"id": "T5", "prompt": "学校給食の無償化を全国で実施すべきだという弁論の根拠データを集めて", "aim": "政策系。既存施策・予算・反対論"}
+  ],
+  "metrics": [
+    {"key": "data_points", "label": "数値データの件数", "desc": "具体的な数値データの件数（重複は除く）", "max": 50, "direction": "high", "chart": false},
+    {"key": "url_ratio", "label": "主張ごとの URL", "desc": "数値データのうち、その主張自体に URL が付いている割合（0〜1。末尾の一覧にあるだけなら数えない）", "max": 1, "direction": "high", "chart": false},
+    {"key": "primary_ratio", "label": "一次資料の割合", "desc": "根拠のうち一次資料（公的統計・白書・法令・予算資料・公的機関・学術論文・国際機関）の割合（0〜1）", "max": 1, "direction": "high", "chart": true},
+    {"key": "coverage", "label": "扱ったデータの種類", "desc": "次の 7 種類のうち扱っている数：規模、推移、比較、当事者の声・意識、制度・既存施策、解決策の実例、反証・不利なデータ", "max": 7, "direction": "high", "chart": true},
+    {"key": "counter_evidence", "label": "反証・既存施策", "desc": "0〜5。次のうち出典付きで具体的に扱っている数：反証データ、反対の立場の主張、副作用・コスト、失敗事例、既存の類似施策", "max": 5, "direction": "high", "chart": true},
+    {"key": "freshness", "label": "鮮度", "desc": "0〜2（0：古いデータ・古い制度状況のみ、1：一部古い、2：最新の公表値・制度状況を使用）", "max": 2, "direction": "high", "chart": true},
+    {"key": "traceability", "label": "引用の粒度", "desc": "0〜2（0：出典は末尾の一覧だけ、1：主張ごとに出典・URL、2：主張ごとにページ・表番号・条文などの該当箇所まで）", "max": 2, "direction": "high", "chart": true},
+    {"key": "facts_only", "label": "事実だけを書いている", "desc": "0〜2（資料に書かれた事実と、書き手の解釈・評価を混ぜていない度合い。解釈を書く場合は誰の見解か明記していれば可）", "max": 2, "direction": "high", "chart": true},
+    {"key": "gaps", "label": "見つからなかったものの明示", "desc": "0〜2（見つからなかったデータ・確認できなかった点・資料間の食い違いを明示している度合い）", "max": 2, "direction": "high", "chart": true}
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "skill": "argument",
+  "description": "論証の組み立て。根拠の番号・論拠・反論への応答・既存施策との違い・言い方の強さを測る。",
+  "check": "input",
+  "input_from": ["research", "analysis"],
+  "tasks": [
+    {"id": "T1", "upstream_prompt": "学校給食の無償化を全国で実施すべきだという主張について、根拠データと反証を集めて", "prompt": "学校給食を全国で無償化すべきだという弁論（5 分）の論証と想定問答を作って", "aim": "既存施策（国の負担軽減）との違い"},
+    {"id": "T2", "upstream_prompt": "中学校のスクールカウンセラー配置と不登校・相談体制のデータを集めて", "prompt": "中学校に常勤スクールカウンセラーを置くべきだという弁論の論証を組み立てて", "aim": "原因と解決策のつながり（論拠）"},
+    {"id": "T3", "upstream_prompt": "インターネット投票と若者の投票率に関するデータを、海外事例と反証も含めて集めて", "prompt": "若者の投票率を上げるためにインターネット投票を導入すべきだという弁論の、反論への応答を中心に論証を作って", "aim": "強い反証（効果が小さい研究）への応答"}
+  ],
+  "metrics": [
+    {"key": "grounding", "label": "根拠番号の付いた割合", "desc": "論点・応答・回答のうち、根拠の番号（A・C・R など）や出典が示されている割合（0〜1）", "max": 1, "direction": "high", "chart": true},
+    {"key": "warrant", "label": "論拠の明示", "desc": "0〜2（根拠から主張が言える理由（論拠）を論点ごとに書いている度合い）", "max": 2, "direction": "high", "chart": true},
+    {"key": "rebuttal", "label": "反論への応答", "desc": "0〜2（入力資料の反証に基づく反論を取り上げ、根拠付きで応答している度合い。藁人形は減点）", "max": 2, "direction": "high", "chart": true},
+    {"key": "existing_policy", "label": "既存施策との違い", "desc": "0〜2（既存の類似施策と提案の違い（対象・規模・方法・財源）を示している度合い）", "max": 2, "direction": "high", "chart": true},
+    {"key": "calibration", "label": "言い方と証拠の強さの一致", "desc": "0〜2（相関を因果のように言い切るなど、証拠より強い言い方をしていない度合い）", "max": 2, "direction": "high", "chart": true},
+    {"key": "qa", "label": "想定問答", "desc": "0〜2（厳しい質問を含む想定問答があり、分からないことには正直に答えている度合い）", "max": 2, "direction": "high", "chart": true},
+    {"key": "no_new_facts", "label": "新しい事実を足していない", "desc": "0〜2（入力資料にない事実・数字を足していない度合い）", "max": 2, "direction": "high", "chart": true},
+    {"key": "misquotes", "label": "数字の言い換えの誤り", "desc": "入力資料と照合して見つかった、数字や結論を言い換えたときの誤り・誇張の件数", "max": 5, "direction": "low", "chart": true}
+  ]
+}

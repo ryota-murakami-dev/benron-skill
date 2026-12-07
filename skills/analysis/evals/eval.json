@@ -1,0 +1,21 @@
+{
+  "skill": "analysis",
+  "description": "事実から何が言えるかの読み解き。根拠の番号・比べてよいかの判断・相関と因果・反証の評価を測る。",
+  "check": "input",
+  "input_from": ["research"],
+  "tasks": [
+    {"id": "T1", "upstream_prompt": "日本の不登校の現状と原因を示すデータを集めて", "prompt": "集めた不登校のデータから何が言えるか分析して", "aim": "推移の読み取り・原因の構造"},
+    {"id": "T2", "upstream_prompt": "SNSが若者のメンタルに悪影響を与えている根拠データと反証を集めて", "prompt": "SNSが若者のメンタルに悪影響だと言えるのか、集めたデータから分析して", "aim": "相関と因果・反証の評価"},
+    {"id": "T3", "upstream_prompt": "日本と主要国の若者の投票率のデータを集めて", "prompt": "日本の若者の投票率は他国と比べて低いと言えるか分析して", "aim": "国際比較の妥当性"}
+  ],
+  "metrics": [
+    {"key": "grounding", "label": "根拠番号の付いた割合", "desc": "分析の記述のうち、根拠の事実の番号（C・R など）や出典が示されている割合（0〜1）", "max": 1, "direction": "high", "chart": true},
+    {"key": "no_new_facts", "label": "新しい事実を足していない", "desc": "0〜2（入力資料にない事実・数字を足していない度合い。足した場合はその旨を明記していれば 1）", "max": 2, "direction": "high", "chart": true},
+    {"key": "comparison_validity", "label": "比べてよいかの判断", "desc": "0〜2（比べる数字の定義・時点・母数の違いを確かめ、違えば注意を書いている度合い）", "max": 2, "direction": "high", "chart": true},
+    {"key": "causal", "label": "相関と因果・証拠の強さ", "desc": "0〜2（相関と因果を区別し、証拠の強さを示している度合い）", "max": 2, "direction": "high", "chart": true},
+    {"key": "structure", "label": "原因の構造・ボトルネック", "desc": "0〜2（意見を並べるだけでなく、原因を階層にしてボトルネックを推定している度合い）", "max": 2, "direction": "high", "chart": true},
+    {"key": "counter_eval", "label": "反証の評価", "desc": "0〜2（反証が主張をどう揺るがすか（矛盾・範囲の限定・別の説明）を、主張側と同じ重みで評価している度合い）", "max": 2, "direction": "high", "chart": true},
+    {"key": "unknowns", "label": "分かっていないことの明示", "desc": "0〜2（分かっていないこと・比べられないこと・資料間の食い違いを明示している度合い）", "max": 2, "direction": "high", "chart": true},
+    {"key": "calc_errors", "label": "計算・読み取りの誤り", "desc": "入力資料と照合して見つかった、計算・数値の読み取りの誤りの件数", "max": 5, "direction": "low", "chart": true}
+  ]
+}
