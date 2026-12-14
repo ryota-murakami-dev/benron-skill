@@ -1,0 +1,24 @@
+Lean (version 4.35.0, Release)
+benchmarks/logic-check/2026-12-14-run/lean/T2-current.lean:60:8: warning: declaration uses `sorry`
+benchmarks/logic-check/2026-12-14-run/lean/T2-current.lean:64:8: warning: declaration uses `sorry`
+benchmarks/logic-check/2026-12-14-run/lean/T2-current.lean:68:8: warning: declaration uses `sorry`
+benchmarks/logic-check/2026-12-14-run/lean/T2-current.lean:72:8: warning: declaration uses `sorry`
+benchmarks/logic-check/2026-12-14-run/lean/T2-current.lean:77:8: warning: declaration uses `sorry`
+benchmarks/logic-check/2026-12-14-run/lean/T2-current.lean:81:8: warning: declaration uses `sorry`
+'«前提の矛盾»' depends on axioms: [f1, f10, «相談の求めに応えられている»]
+'«直した版».p_main' depends on axioms: [f11,
+ f5,
+ «不登校が減る»,
+ «不登校の多くは相談の遅れから始まる»,
+ «常勤SCを置く»,
+ «常勤SCを置くべき»,
+ «早く相談できる»,
+ «費用に見合う»,
+ «費用は人件費だけ»,
+ «直した版».h1,
+ «直した版».h2,
+ «直した版».h3,
+ «直した版».h4]
+'«直した版».p_policy' depends on axioms: [f7, «国がすべての公立中にSC配置の方針», «本市の中学校に常勤SC配置が求められる», «直した版».h5]
+---
+結果: エラーなし、sorry の警告 6 件
