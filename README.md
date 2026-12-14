@@ -7,15 +7,16 @@
 
 ## スキル一覧
 
-弁論の準備を 3 つの段階に分け、段階ごとに 1 つのスキルが担当します。
+弁論の準備を 3 つの段階に分け、段階ごとに 1 つのスキルが担当します。できあがった原稿の論理は、4 つ目のスキルで検証できます。
 
 | 段階 | スキル | 答える問い | 成果物 | 番号 |
 | --- | --- | --- | --- | --- |
 | 1 | [`research`](skills/research/SKILL.md) | 何が事実か | ファクトシート：一次資料から集めて確かめた事実（反証・既存施策を含む） | C・R・G |
 | 2 | [`analysis`](skills/analysis/SKILL.md) | 事実から何が言えるか | 分析メモ：推移・比較・原因の構造・証拠の強さ・分かっていないこと | A・U |
 | 3 | [`argument`](skills/argument/SKILL.md) | どう主張すれば通るか | 論証マップ：論点・反論への応答・既存施策との違い・想定問答 | P・Q |
+| 4 | [`logic-check`](skills/logic-check/SKILL.md) | 論理に抜け穴はないか | 抜け穴レポート：原稿の推論を Lean（定理証明系）の形にして、隠れた前提・飛躍・すり替え・矛盾と、ふさぐ一文を示す | L |
 
-- どのスキルも、最初に **どこまで行うか**（research のみ／analysis まで／argument まで／途中から）と **深さ**（standard／quick）を聞いてから始めます。
+- どのスキルも、最初に **どこまで行うか**（research のみ／analysis まで／argument まで／途中から／原稿の検証のみ）と **深さ**（standard／quick）を聞いてから始めます。
 - 後の段階は、前の段階の番号（C1・A2 など）で根拠を示します。新しい事実が必要になったら research に戻ります（[shared/handoff.md](shared/handoff.md)）。
 
 ### 解決したい課題
@@ -28,6 +29,7 @@
 | ユーザーの仮説を肯定する情報ばかり集める | research | 反証・反対の立場・副作用・失敗事例・既存施策の 5 種類を必ず探す（[counter-evidence.md](skills/research/references/counter-evidence.md)） |
 | 引用が粗い・数値の取り違え | research | 事実ごとに該当箇所・原文・数値の台帳。主要数値は 2 回照合（[verification.md](skills/research/references/verification.md)） |
 | 要約止まり・相関と因果の混同・比べてはいけない数字の比較 | analysis | 原因の構造とボトルネック、証拠の強さ、比べてよいかの確認（[methods.md](skills/analysis/references/methods.md)） |
+| 原稿の論理の飛躍・隠れた前提・語のすり替え・前提どうしの矛盾に気づかない | logic-check | 推論を Lean の形に置き換えて証明を試み、通らない所を抜け穴として、ふさぐ一文とともに示す。Lean を実行できる環境では機械で確かめる（[gap-types.md](skills/logic-check/references/gap-types.md)） |
 | 根拠の薄い主張・反論の無視・「既に同じ施策がある」に答えられない | argument | 番号付きの根拠と論拠、反証からの反論と応答、既存施策との違い（[argument-structure.md](skills/argument/references/argument-structure.md)） |
 | 事実・推論・未確認が混ざる | 全段階 | 段階を分け、各成果物で事実・推論・未確認を分けて書く（[shared/common.md](shared/common.md)） |
 
@@ -36,7 +38,7 @@
 | 使う AI | 方法 | 詳しい手順 |
 | --- | --- | --- |
 | Claude Code | プラグインとして追加、または `skills/<名前>` を `~/.claude/skills/` にコピー | 下記 |
-| Claude.ai | `dist/<名前>.zip` を「設定 → Capabilities（機能）→ Skills」からアップロード（3 つとも） | 下記 |
+| Claude.ai | `dist/<名前>.zip` を「設定 → Capabilities（機能）→ Skills」からアップロード（すべて） | 下記 |
 | ChatGPT | Skills 機能に zip をアップロード、またはカスタム GPT・プロジェクトに指示＋ナレッジを設定 | [docs/platforms.md](docs/platforms.md#chatgpt) |
 | Gemini | Gem に指示＋ナレッジを設定、または Gemini CLI にスキルとして追加 | [docs/platforms.md](docs/platforms.md#gemini) |
 | OpenAI Codex | `skills/<名前>` を `~/.agents/skills/` にコピー | [docs/platforms.md](docs/platforms.md#openai-codex方式-a) |
@@ -111,10 +113,11 @@ benron-skill/
 │   │   ├── templates/         #   出力の雛形
 │   │   └── evals/eval.json    #   ベンチマークの課題と指標
 │   ├── analysis/              #   （同じ構成）
-│   └── argument/              #   （同じ構成）
+│   ├── argument/              #   （同じ構成）
+│   └── logic-check/           #   （同じ構成＋ scripts/verify.sh：Lean の実行）
 ├── shared/
 │   ├── common.md              # 全スキル共通の指示（範囲の確認・事実と推論の分離・モードなど）
-│   └── handoff.md             # 成果物の番号（C・R・G・A・U・P・Q）と受け渡し
+│   └── handoff.md             # 成果物の番号（C・R・G・A・U・P・Q・L）と受け渡し
 ├── template/                  # 新しいスキルの雛形（evals/ を含む）
 ├── tools/
 │   ├── build.py               # 共通の指示のコピー・構成チェック・dist/ の生成
@@ -123,7 +126,7 @@ benron-skill/
 ├── benchmarks/<スキル>/<日付>-<label>/   # ベンチマークの結果
 ├── dist/                      # 配布物（tools/build.py が生成。直接編集しない）
 │   ├── <名前>.zip             #   スキルとしてアップロードする zip
-│   ├── gpt-gem/               #   カスタム GPT・Gem 用（3 段階をまとめた指示文＋ナレッジ 3 ファイル）
+│   ├── gpt-gem/               #   カスタム GPT・Gem 用（全段階をまとめた指示文＋スキルごとのナレッジ）
 │   └── all-in-one.md          #   1 ファイル版
 ├── docs/platforms.md          # ChatGPT・Gemini・Codex での使い方
 ├── .claude-plugin/marketplace.json

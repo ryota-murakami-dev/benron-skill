@@ -1,6 +1,6 @@
 # Handoff format
 
-research・analysis・argument の成果物の共通の形。後の段階は、前の段階の番号で事実や分析を参照する。
+research・analysis・argument・logic-check の成果物の共通の形。後の段階は、前の段階の番号で事実や分析を参照する。
 
 ## 番号の付け方
 
@@ -13,6 +13,7 @@ research・analysis・argument の成果物の共通の形。後の段階は、�
 | **U1, U2…** | 分析で分かったことのうち、まだ分かっていないこと（Unknown） | analysis |
 | **P1, P2…** | 論証の主張（Point） | argument |
 | **Q1, Q2…** | 想定問答（Question） | argument |
+| **L1, L2…** | 論理の抜け穴（Logic gap） | logic-check |
 
 - 番号は成果物の中で通し番号にし、後から変えない。
 - 後の段階で番号を引くときは「（C3, R1）」のように括弧で示す。
@@ -25,6 +26,8 @@ research  → ファクトシート：C・R・G（事実だけ。解釈は書か
 analysis  → 分析メモ：A・U（必ず C・R の番号を根拠として示す）
    ↓
 argument  → 論証マップ：P・Q（必ず A・C・R の番号を根拠として示す）
+   ↓（原稿にする）
+logic-check → 抜け穴レポート：L（原稿の箇所を引用し、関係する P・C・A の番号を示す）
 ```
 
 ## 受け渡しの決まり

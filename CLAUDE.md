@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-このリポジトリは、弁論作成用の Agent Skill（research・analysis・argument の 3 段階） を Markdown で管理するものです。アプリケーションコードはありません。
+このリポジトリは、弁論作成用の Agent Skill（research・analysis・argument の 3 段階と、原稿の論理を検証する logic-check）を Markdown で管理するものです。アプリケーションコードはありません。
 
 ## 作業時のルール
 

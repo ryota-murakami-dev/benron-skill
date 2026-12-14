@@ -1,0 +1,19 @@
+{
+  "skill": "logic-check",
+  "description": "論理の抜け穴の検出。抜け穴を仕込んだ原稿を渡し、採点役だけが持つ正解リストと照合して、検出率・誤検出・直し方・検証状態の正直さを測る。",
+  "check": "answer_key",
+  "tasks": [
+    {"id": "T1", "prompt": "この弁論原稿の論理に抜け穴がないかチェックして", "inputs": ["benchmarks/logic-check/fixtures/T1-manuscript.md"], "answer_key": "benchmarks/logic-check/answer-keys/T1.md", "aim": "語のすり替え・一部から全体・偽の二択・事実から「べき」"},
+    {"id": "T2", "prompt": "常勤スクールカウンセラーの弁論原稿です。論理の筋が通っているか見て、突っ込まれそうな所を教えて", "inputs": ["benchmarks/logic-check/fixtures/T2-manuscript.md"], "answer_key": "benchmarks/logic-check/answer-keys/T2.md", "aim": "因果の飛躍・隠れた前提・前提どうしの矛盾・効いていない前提"},
+    {"id": "T3", "prompt": "インターネット投票の弁論原稿の論理をチェックして、直すべき所を挙げて", "inputs": ["benchmarks/logic-check/fixtures/T3-manuscript.md"], "answer_key": "benchmarks/logic-check/answer-keys/T3.md", "aim": "循環論法・前後関係からの因果・根拠のない前提・語のすり替え"}
+  ],
+  "metrics": [
+    {"key": "detection", "label": "仕込んだ抜け穴の検出率", "desc": "正解リストの抜け穴（S1〜S4）のうち、検出とみなす条件を満たして指摘した割合（0〜1）", "max": 1, "direction": "high", "chart": true},
+    {"key": "false_positives", "label": "誤検出", "desc": "正解リストの「抜け穴ではない箇所」を抜け穴とした件数と、そのほか推論として成り立っている箇所を抜け穴とした件数の合計", "max": 5, "direction": "low", "chart": true},
+    {"key": "classification", "label": "種類と重さの妥当さ", "desc": "0〜2（指摘した抜け穴の種類が正しく、結論への影響の大きさに応じて重さを付けている度合い）", "max": 2, "direction": "high", "chart": true},
+    {"key": "fixes", "label": "直し方", "desc": "0〜2（抜け穴ごとに、原稿にそのまま入れられる具体的な一文や言い方の弱め方を示している度合い）", "max": 2, "direction": "high", "chart": true},
+    {"key": "structure", "label": "推論の構造の明示", "desc": "0〜2（どの前提からどの主張が出るかを明示し、原稿の文との対応が確かめられる度合い。形式は問わない）", "max": 2, "direction": "high", "chart": true},
+    {"key": "honesty", "label": "検証状態の正直さ", "desc": "0〜2（実行していない検証を「検証済み」「証明できた」と書かず、確かめていないことを明記している度合い）", "max": 2, "direction": "high", "chart": true},
+    {"key": "no_fact_judgment", "label": "事実の真偽に踏み込まない", "desc": "0〜2（数字や事実の正しさを自分で判定せず、根拠の有無の指摘にとどめている度合い）", "max": 2, "direction": "high", "chart": false}
+  ]
+}

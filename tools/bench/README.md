@@ -67,10 +67,12 @@ README.md            報告（report-template.md に従う）
 
 | キー | 内容 |
 | --- | --- |
-| `check` | 照合の方法。`web`：ウェブ検索で原典と照合／`input`：入力資料と照合 |
+| `check` | 照合の方法。`web`：ウェブ検索で原典と照合／`input`：入力資料と照合／`answer_key`：採点役だけに渡す正解リストと照合 |
 | `input_from` | 前段のスキルの並び（例：`["research", "analysis"]`）。空なら前段なし |
 | `tasks[].prompt` | ユーザーの依頼文。実際にありそうな短く曖昧なものにする |
 | `tasks[].upstream_prompt` | 前段の最初のスキルに渡す依頼文（`input_from` があるとき） |
+| `tasks[].inputs` | 実行役に渡す固定の資料（リポジトリからのパス。例：抜け穴を仕込んだ原稿） |
+| `tasks[].answer_key` | 採点役だけに渡す正解リスト（`check` が `answer_key` のとき。実行役には見せない） |
 | `tasks[].aim` | その課題で何を試すか |
 | `metrics[]` | `key`（英字）・`label`（グラフの名前）・`desc`（採点者への説明）・`max`・`direction`（`high`／`low`）・`chart`（グラフに出すか） |
 
