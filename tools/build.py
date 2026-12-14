@@ -29,7 +29,7 @@ SKILLS = ROOT / "skills"
 DIST = ROOT / "dist"
 SHARED = ROOT / "shared"
 TEMPLATE = ROOT / "template"
-STAGE_ORDER = ["research", "analysis", "argument"]  # 並べる順。ここにないスキルは後ろに名前順で並べる
+STAGE_ORDER = ["research", "analysis", "argument", "logic-check"]  # 並べる順。ここにないスキルは後ろに名前順で並べる
 REQUIRED_SECTIONS = ["Scope", "Inputs", "Output", "Rules", "Workflow", "References"]
 SYNC_HEADER = "<!-- このファイルは tools/build.py が shared/{name} からコピーします。直接編集せず、shared/{name} を編集してください。 -->\n"
 GPT_INSTRUCTIONS_LIMIT = 8000  # カスタム GPT の「指示」欄の上限（文字数）
@@ -144,6 +144,8 @@ def rewrite_links(text, here, skill_dir, name):
             rel = path.relative_to(skill_dir).as_posix()
         except ValueError:
             return label
+        if path.suffix != ".md":  # スクリプトなどはナレッジに入らない（スキルとして入れた環境でだけ使える）
+            return f"`{rel}`（スキルとして入れた環境でだけ使える）"
         return f"ナレッジファイル「{name}.md」の「{rel}」節"
 
     return re.sub(r"\[([^\]]+)\]\(([^)]+)\)", repl, text)

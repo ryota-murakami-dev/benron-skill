@@ -1,0 +1,19 @@
+Lean (version 4.35.0, Release)
+benchmarks/logic-check/2026-12-14-run/lean/T1-current.lean:39:8: warning: declaration uses `sorry`
+benchmarks/logic-check/2026-12-14-run/lean/T1-current.lean:48:8: warning: declaration uses `sorry`
+benchmarks/logic-check/2026-12-14-run/lean/T1-current.lean:53:8: warning: declaration uses `sorry`
+benchmarks/logic-check/2026-12-14-run/lean/T1-current.lean:58:8: warning: declaration uses `sorry`
+benchmarks/logic-check/2026-12-14-run/lean/T1-current.lean:62:8: warning: declaration uses `sorry`
+'«原稿_結論_二択の筋»' depends on axioms: [f10, f9, v1, «国が無償化すべき», «子どもの食を家庭の事情に任せる», «子どもの食を見捨てる»]
+'«直した版».«結論_家計の筋»' depends on axioms: [f2,
+ «国が無償化すべき»,
+ «家計の負担が減る»,
+ «無償化する»,
+ «給食費の支払いがなくなる»,
+ «自治体任せでは全国に広がらない»,
+ «直した版».h1,
+ «直した版».h2,
+ «直した版».h3]
+'«直した版».«結論_選択肢の筋»' depends on axioms: [«国が無償化すべき», «子どもの食を家庭の事情に任せる», «対象を絞った補助にすべき», «直した版».h5, «直した版».h6, «直した版».h7]
+---
+結果: エラーなし、sorry の警告 5 件

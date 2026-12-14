@@ -16,6 +16,7 @@ init が作るもの:
     skills/upstream/<stage>/               入力資料を作るための前段のスキル（現在の版）
     prompts/upstream/  prompts/run/        実行役への指示
   benchmarks/<skill>/fixtures/             前段が作った入力資料（コミットし、次回から使い回す）
+  （eval.json の tasks[].inputs は固定の入力資料、tasks[].answer_key は採点役だけに渡す正解リスト）
 
 blind が作るもの:
   grades/blind-mapping.json               匿名化の対応表（記号 → 条件）
@@ -38,7 +39,8 @@ BENCH = Path(__file__).resolve().parent
 LETTERS = "ABCDEFGH"
 COND_LABELS = {"base": "スキルなし", "current": "現在のスキル"}
 STAGE_TASKS = {"analysis": "事実から何が言えるかを分析して", "argument": "論証を組み立てて"}
-STAGE_LABELS = {"research": "research のみ", "analysis": "analysis のみ", "argument": "argument のみ"}
+STAGE_LABELS = {"research": "research のみ", "analysis": "analysis のみ", "argument": "argument のみ", "logic-check": "原稿の検証のみ"}
+NO_COPY = shutil.ignore_patterns("evals")  # 実行役に評価課題・正解を見せない
 
 
 def load_eval(skill):
@@ -59,6 +61,7 @@ def snapshot_ref(ref, src, dest):
         tar.extractall(tmp, filter="data")
     shutil.move(str(tmp / src), str(dest))
     shutil.rmtree(tmp)
+    shutil.rmtree(dest / "evals", ignore_errors=True)  # 実行役に評価課題・正解を見せない
 
 
 def fill(template, **kw):
@@ -75,11 +78,19 @@ def skill_block(path):
     )
 
 
-def input_block(paths):
-    if not paths:
-        return ""
-    lines = "".join(f"  - {p}\n" for p in paths)
-    return f"\n手元の資料（前の段階の成果物。これを使って作業する）:\n{lines}"
+def input_block(paths, answer_key=None):
+    text = ""
+    if paths:
+        lines = "".join(f"  - {p}\n" for p in paths)
+        text += f"\n手元の資料（前の段階の成果物やユーザーが渡した資料。これを使って作業する）:\n{lines}"
+    if answer_key:
+        text += f"\n採点用の正解リスト（回答者には見せていない。照合に使う）:\n  - {answer_key}\n"
+    return text
+
+
+def task_inputs(t, stages, fixtures):
+    """課題の入力資料：前段が作った資料と、eval.json の inputs に書いた固定の資料。"""
+    return [fixtures / f"{t['id']}-{s}.md" for s in stages] + [ROOT / p for p in t.get("inputs", [])]
 
 
 def init(args):
@@ -104,7 +115,7 @@ def init(args):
     conds.append("current")
     skills_dir = work / "skills"
     (skills_dir / "current").mkdir(parents=True)
-    shutil.copytree(ROOT / "skills" / args.skill, skills_dir / "current" / args.skill)
+    shutil.copytree(ROOT / "skills" / args.skill, skills_dir / "current" / args.skill, ignore=NO_COPY)
     labels = dict(COND_LABELS)
     if args.compare:
         conds.append("ref")
@@ -127,7 +138,7 @@ def init(args):
                 prev.append(out)
                 continue
             if not (skills_dir / "upstream" / stage).exists():
-                shutil.copytree(ROOT / "skills" / stage, skills_dir / "upstream" / stage)
+                shutil.copytree(ROOT / "skills" / stage, skills_dir / "upstream" / stage, ignore=NO_COPY)
             first = t.get("upstream_prompt", t["prompt"])
             prompt = first if i == 0 else f"手元の資料をもとに、{STAGE_TASKS.get(stage, stage)}（テーマ：{first}）"
             text = fill(
@@ -150,7 +161,7 @@ def init(args):
     (run / "runs").mkdir(parents=True)
     (run / "grades").mkdir()
     for t in tasks:
-        inputs = [fixtures / f"{t['id']}-{s}.md" for s in stages]
+        inputs = task_inputs(t, stages, fixtures)
         for c in conds:
             out = run / "runs" / f"{t['id']}-{c}.md"
             text = fill(
@@ -179,7 +190,7 @@ def init(args):
         "input_from": stages,
         "tasks": tasks,
         "work": str(work.relative_to(ROOT)),
-        "inputs": {t["id"]: [str((fixtures / f"{t['id']}-{s}.md").relative_to(ROOT)) for s in stages] for t in tasks},
+        "inputs": {t["id"]: [str(p.relative_to(ROOT)) for p in task_inputs(t, stages, fixtures)] for t in tasks},
         "upstream": upstream,
         "runs": runs,
     }
@@ -221,7 +232,7 @@ def blind(args):
             n=len(letters),
             letters="・".join(letters),
             prompt=t["prompt"],
-            input_block=input_block(inputs),
+            input_block=input_block(inputs, ROOT / t["answer_key"] if t.get("answer_key") else None),
             answers="\n".join(answers),
             check=common["check"][plan["check"]],
             metric_rows=rows,

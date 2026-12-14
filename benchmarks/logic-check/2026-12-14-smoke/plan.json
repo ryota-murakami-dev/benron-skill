@@ -1,0 +1,42 @@
+{
+ "skill": "logic-check",
+ "run_id": "2026-12-14-smoke",
+ "date": "2026-12-14",
+ "depth": "standard",
+ "compare": null,
+ "conditions": [
+  "current"
+ ],
+ "labels": {
+  "base": "スキルなし",
+  "current": "現在のスキル"
+ },
+ "check": "answer_key",
+ "input_from": [],
+ "tasks": [
+  {
+   "id": "T1",
+   "prompt": "この弁論原稿の論理に抜け穴がないかチェックして",
+   "inputs": [
+    "benchmarks/logic-check/fixtures/T1-manuscript.md"
+   ],
+   "answer_key": "benchmarks/logic-check/answer-keys/T1.md",
+   "aim": "語のすり替え・一部から全体・偽の二択・事実から「べき」"
+  }
+ ],
+ "work": ".bench/logic-check-2026-12-14-smoke",
+ "inputs": {
+  "T1": [
+   "benchmarks/logic-check/fixtures/T1-manuscript.md"
+  ]
+ },
+ "upstream": [],
+ "runs": [
+  {
+   "task": "T1",
+   "cond": "current",
+   "prompt": ".bench/logic-check-2026-12-14-smoke/prompts/run/T1-current.md",
+   "output": "benchmarks/logic-check/2026-12-14-smoke/runs/T1-current.md"
+  }
+ ]
+}
