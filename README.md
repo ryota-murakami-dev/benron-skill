@@ -85,6 +85,7 @@ Claude Code でこのリポジトリを開き、次のように実行します�
 | research | 6.0 → **7.8** | 5 課題中 4 | 反証・既存施策 2.0 → 4.6（5 点満点）、扱ったデータの種類 6.4 → 8.6 | 所要時間 約 2.8 倍 | [第 2 回](benchmarks/research/2026-12-07-v2/README.md) |
 | analysis | 7.3 → **8.7** | 3 課題中 3 | 根拠番号 77% → 95%、原因の構造・反証の評価・分かっていないことが満点、誤り＋確認不能 3 件 → 0 件 | 使いやすさ 5.0 → 3.0 | [初回](benchmarks/analysis/2026-12-07-run/README.md) |
 | argument | 7.3 → **9.0** | 3 課題中 3 | 根拠番号 74% → 100%、論拠・既存施策との違い・言い方の強さ・想定問答が満点、言い換えの誤り 1.3 → 0.3 件 | なし（所要時間 約 1.5 倍） | [初回](benchmarks/argument/2026-12-07-run/README.md) |
+| logic-check | 6.3 → **8.7** | 3 課題中 3 | 仕込んだ抜け穴の検出 83% → 100%、誤検出 0.7 → 0 件、直し方・推論の構造・検証状態の正直さが満点 | 使いやすさ 4.0 → 3.0（所要時間 約 3.1 倍） | [初回](benchmarks/logic-check/2026-12-14-run/README.md) |
 
 #### research
 
@@ -101,6 +102,12 @@ research の結果は、分割前の 1 つのスキル（旧名 `benron-research
 #### argument
 
 ![argument スキルのベンチマーク](benchmarks/argument/2026-12-07-run/summary.png)
+
+#### logic-check
+
+![logic-check スキルのベンチマーク](benchmarks/logic-check/2026-12-14-run/summary.png)
+
+抜け穴を 4 つずつ仕込んだ原稿 3 本で、仕込んだ 12 個をすべて検出し、誤検出は 0 件でした（スキルなしは 10 個・誤検出 2 件）。出力した Lean のコードは、実際に Lean で実行してエラーなしで通りました（[詳細](benchmarks/logic-check/2026-12-14-run/README.md)）。
 
 ## リポジトリ構成
 
@@ -154,7 +161,8 @@ benron-skill/
 ## 今後の作業
 
 1. analysis の修正版（反証は 1 件ずつ評価）を測り直す（`/test analysis --compare <前の版>`）
-2. `skills/research/references/source-reliability.md` に、よく扱うテーマで頼りにしている発行元を追記する
-3. 実際の弁論準備で使い、期待と違った点を各スキルに反映する
+2. logic-check の使いやすさを上げる（冒頭に直す一文の一覧を置き、Lean の付録を後ろに回す）
+3. `skills/research/references/source-reliability.md` に、よく扱うテーマで頼りにしている発行元を追記する
+4. 実際の弁論準備で使い、期待と違った点を各スキルに反映する
 
 詳しくは [CONTRIBUTING.md](CONTRIBUTING.md) を参照してください。

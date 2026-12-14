@@ -6,3 +6,5 @@ logic-check	run	T2	current	47205	11	187225
 logic-check	run	T1	current	48930	10	201309
 logic-check	run	T3	current	50924	10	226875
 logic-check	grade	T2		32371	6	35477
+logic-check	grade	T1		32910	6	42645
+logic-check	grade	T3		34926	6	44382
