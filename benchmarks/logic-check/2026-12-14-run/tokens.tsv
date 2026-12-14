@@ -1,0 +1,3 @@
+skill	phase	task	cond	tokens	tools	ms
+logic-check	run	T1	base	15999	4	56757
+logic-check	run	T2	base	17209	4	63793
