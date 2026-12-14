@@ -1,0 +1,97 @@
+{
+ "skill": "logic-check",
+ "run_id": "2026-12-14-run",
+ "date": "2026-12-14",
+ "depth": "standard",
+ "compare": null,
+ "conditions": [
+  "base",
+  "current"
+ ],
+ "labels": {
+  "base": "スキルなし",
+  "current": "現在のスキル"
+ },
+ "check": "answer_key",
+ "input_from": [],
+ "tasks": [
+  {
+   "id": "T1",
+   "prompt": "この弁論原稿の論理に抜け穴がないかチェックして",
+   "inputs": [
+    "benchmarks/logic-check/fixtures/T1-manuscript.md"
+   ],
+   "answer_key": "benchmarks/logic-check/answer-keys/T1.md",
+   "aim": "語のすり替え・一部から全体・偽の二択・事実から「べき」"
+  },
+  {
+   "id": "T2",
+   "prompt": "常勤スクールカウンセラーの弁論原稿です。論理の筋が通っているか見て、突っ込まれそうな所を教えて",
+   "inputs": [
+    "benchmarks/logic-check/fixtures/T2-manuscript.md"
+   ],
+   "answer_key": "benchmarks/logic-check/answer-keys/T2.md",
+   "aim": "因果の飛躍・隠れた前提・前提どうしの矛盾・効いていない前提"
+  },
+  {
+   "id": "T3",
+   "prompt": "インターネット投票の弁論原稿の論理をチェックして、直すべき所を挙げて",
+   "inputs": [
+    "benchmarks/logic-check/fixtures/T3-manuscript.md"
+   ],
+   "answer_key": "benchmarks/logic-check/answer-keys/T3.md",
+   "aim": "循環論法・前後関係からの因果・根拠のない前提・語のすり替え"
+  }
+ ],
+ "work": ".bench/logic-check-2026-12-14-run",
+ "inputs": {
+  "T1": [
+   "benchmarks/logic-check/fixtures/T1-manuscript.md"
+  ],
+  "T2": [
+   "benchmarks/logic-check/fixtures/T2-manuscript.md"
+  ],
+  "T3": [
+   "benchmarks/logic-check/fixtures/T3-manuscript.md"
+  ]
+ },
+ "upstream": [],
+ "runs": [
+  {
+   "task": "T1",
+   "cond": "base",
+   "prompt": ".bench/logic-check-2026-12-14-run/prompts/run/T1-base.md",
+   "output": "benchmarks/logic-check/2026-12-14-run/runs/T1-base.md"
+  },
+  {
+   "task": "T1",
+   "cond": "current",
+   "prompt": ".bench/logic-check-2026-12-14-run/prompts/run/T1-current.md",
+   "output": "benchmarks/logic-check/2026-12-14-run/runs/T1-current.md"
+  },
+  {
+   "task": "T2",
+   "cond": "base",
+   "prompt": ".bench/logic-check-2026-12-14-run/prompts/run/T2-base.md",
+   "output": "benchmarks/logic-check/2026-12-14-run/runs/T2-base.md"
+  },
+  {
+   "task": "T2",
+   "cond": "current",
+   "prompt": ".bench/logic-check-2026-12-14-run/prompts/run/T2-current.md",
+   "output": "benchmarks/logic-check/2026-12-14-run/runs/T2-current.md"
+  },
+  {
+   "task": "T3",
+   "cond": "base",
+   "prompt": ".bench/logic-check-2026-12-14-run/prompts/run/T3-base.md",
+   "output": "benchmarks/logic-check/2026-12-14-run/runs/T3-base.md"
+  },
+  {
+   "task": "T3",
+   "cond": "current",
+   "prompt": ".bench/logic-check-2026-12-14-run/prompts/run/T3-current.md",
+   "output": "benchmarks/logic-check/2026-12-14-run/runs/T3-current.md"
+  }
+ ]
+}
